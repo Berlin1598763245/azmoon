@@ -5,150 +5,447 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>آزمون مطالعات اجتماعی پایه پنجم (درس ۵ تا ۸)</title>
   <style>
-    * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --accent: #0ea5e9;
+      --bg-grad: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     input, textarea, .selectable { -webkit-user-select: text; user-select: text; }
+
     body {
-      margin: 0; padding: 16px;
-      font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
-      background: #f1f5f9; color: #0f172a; line-height: 1.8;
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px 12px 32px;
+      font-family: Tahoma, 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      line-height: 1.85;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
     }
-    .container {
-      max-width: 680px; margin: 12px auto;
-      background: #ffffff; border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-      padding: 22px;
+
+    /* واترمارک ضد اسکرین‌شات */
+    #watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+      display: none;
     }
-    h1 { font-size: 1.2rem; margin: 0 0 8px; color: #1e3a8a; }
-    .meta { font-size: 0.88rem; color: #475569; margin-bottom: 16px; }
-    .rules {
-      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
-      padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 18px;
+
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 8px auto;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(79, 70, 229, 0.06);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 1;
     }
-    .rules ul { margin: 6px 0 0; padding-right: 18px; }
-    label { display: block; font-size: 0.9rem; font-weight: bold; margin: 12px 0 6px; }
+
+    .hero-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 65%, #0284c7 100%);
+      color: #ffffff;
+      padding: 22px 24px 20px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-header h1 {
+      font-size: 1.22rem;
+      margin: 0;
+      font-weight: bold;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    .content-body {
+      padding: 22px 22px 26px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .rules-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-right: 4px solid #f59e0b;
+      color: #78350f;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .rules-card ul { margin: 6px 0 0; padding-right: 18px; }
+    .rules-card li { margin-bottom: 3px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin: 12px 0 7px;
+      color: #1e293b;
+    }
+
     input[type="text"] {
-      width: 100%; padding: 11px 12px; font-size: 0.95rem; font-family: inherit;
-      border: 1.5px solid #cbd5e1; border-radius: 8px; outline: none;
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      background: #f8fafc;
+      transition: all 0.2s;
     }
-    input[type="text"]:focus { border-color: #2563eb; }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
     .btn {
-      width: 100%; padding: 13px; margin-top: 16px;
-      font-size: 0.98rem; font-weight: bold; font-family: inherit;
-      border: none; border-radius: 10px; cursor: pointer;
-      background: #1d4ed8; color: #fff; transition: background 0.15s;
+      width: 100%;
+      padding: 14px 18px;
+      margin-top: 18px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
     }
-    .btn:hover:not(:disabled) { background: #1e40af; }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-secondary { background: #334155; }
-    .btn-success { background: #15803d; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #0f172a; color: #fff; padding: 10px 14px;
-      border-radius: 10px; margin-bottom: 16px; font-size: 0.92rem;
+
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
     }
-    .timer { font-weight: bold; font-size: 1.05rem; direction: ltr; }
-    .timer.danger { color: #fca5a5; }
-    .progress-wrap { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
-    .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.25s; }
-    .q-text { font-size: 1.03rem; font-weight: bold; margin-bottom: 16px; color: #0f172a; }
+    .btn-secondary { background: #334155; box-shadow: none; }
+    .btn-success { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22); }
+
+    /* نوار بالای آزمون */
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: bold;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .timer-pill {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 7px 15px;
+      border-radius: 99px;
+      direction: ltr;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger);
+      animation: pulse 1.1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      transition: width 0.35s ease;
+    }
+
+    .q-stage {
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
     .opt {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 12px 14px; margin-bottom: 10px;
-      border: 1.5px solid #cbd5e1; border-radius: 10px;
-      cursor: pointer; background: #fff; font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+      border: 2px solid #e2e8f0;
+      border-radius: 13px;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 0.94rem;
+      transition: all 0.16s ease;
     }
-    .opt.selected { border-color: #1d4ed8; background: #eff6ff; font-weight: bold; }
+
+    .opt:hover { border-color: #a5b4fc; background: #fafbff; }
+
+    .opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+    }
+
     .opt-dot {
-      min-width: 20px; height: 20px; border-radius: 50%;
-      border: 2px solid #64748b; margin-top: 4px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      margin-top: 4px;
+      transition: all 0.16s;
     }
-    .opt.selected .opt-dot { border-color: #1d4ed8; background: #1d4ed8; box-shadow: inset 0 0 0 4px #fff; }
+
+    .opt.selected .opt-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: inset 0 0 0 4px #ffffff;
+    }
+
     .warn-strip {
-      background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
-      padding: 8px 12px; border-radius: 8px; font-size: 0.84rem;
-      margin-bottom: 12px; display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      display: none;
     }
-    .box-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 16px; border-radius: 10px; }
-    .box-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: 10px; }
+
+    .box-ok {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .box-err {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 14px;
+    }
+
     .backup-area {
-      width: 100%; height: 90px; margin-top: 10px; padding: 8px;
-      font-family: monospace; font-size: 0.82rem; direction: ltr;
-      border: 1px solid #94a3b8; border-radius: 8px; background: #f8fafc;
+      width: 100%;
+      height: 92px;
+      margin-top: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
     }
-    .hidden { display: none; }
+
+    .hidden { display: none !important; }
+
     .small-link {
-      background: none; border: none; color: #475569; text-decoration: underline;
-      font-family: inherit; font-size: 0.84rem; cursor: pointer; margin-top: 12px;
+      background: none;
+      border: none;
+      color: #475569;
+      text-decoration: underline;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      margin-top: 14px;
+      display: inline-block;
+    }
+
+    .loader-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-left: 8px;
+      animation: pulse 1s infinite;
     }
   </style>
 </head>
 <body oncontextmenu="return false">
-  <div class="container">
-    <!-- صفحه بررسی وضعیت -->
-    <div id="view-loading">
-      <h1>آزمون مطالعات اجتماعی پایه پنجم</h1>
-      <p class="meta">در حال بررسی وضعیت فعال بودن آزمون از سرور...</p>
+  <div id="watermark-layer"></div>
+
+  <div class="app-shell">
+    <div class="hero-header">
+      <div class="hero-badge">ارزشیابی آنلاین • پایه پنجم ابتدایی</div>
+      <h1>آزمون مطالعات اجتماعی (درس ۵ تا ۸)</h1>
+      <div class="hero-sub" id="header-student">سامانه‌ی آزمون هوشمند تک‌سؤالی</div>
     </div>
 
-    <!-- صفحه بسته بودن یا خطای اتصال اولیه -->
-    <div id="view-closed" class="hidden">
-      <h1>آزمون در دسترس نیست</h1>
-      <div id="closed-msg" class="box-err"></div>
-      <button class="btn" onclick="checkStatus()">تلاش مجدد</button>
-      <div id="emergency-wrap" class="hidden">
-        <button class="small-link" onclick="document.getElementById('pin-box').classList.toggle('hidden')">ورود با رمز اضطراری معلم</button>
-        <div id="pin-box" class="hidden">
-          <label for="pin-input">رمز اضطراری شروع آزمون:</label>
-          <input type="text" id="pin-input" inputmode="numeric" placeholder="رمز ۴ رقمی اعلامی معلم" />
-          <button class="btn btn-secondary" onclick="unlockEmergency()">باز کردن صفحه ورود</button>
+    <div class="content-body">
+      <!-- بررسی وضعیت -->
+      <div id="view-loading">
+        <p style="margin: 12px 0; color: var(--text-muted);">
+          <span class="loader-dot"></span>در حال بررسی وضعیت فعال بودن آزمون از سرور...
+        </p>
+      </div>
+
+      <!-- بسته بودن یا خطای اتصال -->
+      <div id="view-closed" class="hidden">
+        <div id="closed-msg" class="box-err"></div>
+        <button class="btn" onclick="checkStatus()">تلاش مجدد</button>
+        <div id="emergency-wrap" class="hidden">
+          <button class="small-link" onclick="document.getElementById('pin-box').classList.toggle('hidden')">ورود با رمز اضطراری معلم</button>
+          <div id="pin-box" class="hidden">
+            <label for="pin-input">رمز اضطراری شروع آزمون:</label>
+            <input type="text" id="pin-input" inputmode="numeric" placeholder="رمز ۴ رقمی اعلامی معلم" />
+            <button class="btn btn-secondary" onclick="unlockEmergency()">باز کردن صفحه ورود</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- صفحه ورود مشخصات دانش‌آموز -->
-    <div id="view-login" class="hidden">
-      <h1>آزمون مطالعات اجتماعی پایه پنجم (درس ۵ تا ۸)</h1>
-      <div class="meta">تعداد: ۲۸ سؤال | بارم کل: ۲۰ نمره | مدت زمان: <span id="dur-label">31</span> دقیقه</div>
-      <div class="rules">
-        <strong>قوانین الزامی پیش از شروع:</strong>
-        <ul>
-          <li>امکان بازگشت به سؤال قبل وجود ندارد؛ پیش از زدن دکمه‌ی بعدی انتخاب خود را بررسی کنید.</li>
-          <li>با پایان زمان، برگه به صورت خودکار بسته و ثبت می‌شود.</li>
-          <li>خروج از صفحه‌ی آزمون یا رفتن به برنامه‌ی دیگر، در کارنامه‌ی معلم ثبت می‌شود.</li>
-          <li>هر دانش‌آموز فقط یک بار مجاز به شرکت در آزمون است.</li>
-        </ul>
+      <!-- صفحه ورود فقط با نام و نام خانوادگی -->
+      <div id="view-login" class="hidden">
+        <div class="stats-row">
+          <div class="stat-pill"><strong>۲۸ سؤال</strong>تک‌سؤالی</div>
+          <div class="stat-pill"><strong>۲۰ نمره</strong>بارم کل</div>
+          <div class="stat-pill"><strong id="dur-label">31 دقیقه</strong>زمان مجاز</div>
+        </div>
+
+        <div class="rules-card">
+          <strong>قوانین الزامی پیش از شروع:</strong>
+          <ul>
+            <li>امکان بازگشت به سؤال قبل وجود ندارد؛ پیش از زدن دکمه‌ی بعدی دقت کنید.</li>
+            <li>با پایان زمان، برگه به‌صورت خودکار بسته و ثبت می‌شود.</li>
+            <li>خروج از صفحه‌ی آزمون در کارنامه‌ی معلم ثبت می‌گردد.</li>
+            <li>هر دانش‌آموز فقط یک بار مجاز به شرکت در آزمون است.</li>
+          </ul>
+        </div>
+
+        <label for="inp-name">نام و نام خانوادگی کامل:</label>
+        <input type="text" id="inp-name" placeholder="مثال: علی رضایی" autocomplete="off" />
+        <button class="btn" onclick="startExam()">شروع آزمون</button>
       </div>
-      <label for="inp-name">نام و نام خانوادگی کامل:</label>
-      <input type="text" id="inp-name" placeholder="مثال: علی رضایی" autocomplete="off" />
-      <label for="inp-id">شماره کلاسی یا ۴ رقم آخر کد ملی:</label>
-      <input type="text" id="inp-id" inputmode="numeric" placeholder="فقط عدد وارد کنید" autocomplete="off" />
-      <button class="btn" onclick="startExam()">شروع آزمون</button>
-    </div>
 
-    <!-- صفحه آزمون -->
-    <div id="view-exam" class="hidden">
-      <div class="topbar">
-        <span id="q-counter">سؤال ۱ از ۲۸</span>
-        <span id="timer" class="timer">31:00</span>
+      <!-- صفحه آزمون -->
+      <div id="view-exam" class="hidden">
+        <div class="exam-topbar">
+          <span id="q-counter" class="q-badge">سؤال ۱ از ۲۸</span>
+          <span id="timer" class="timer-pill">31:00</span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+        <div id="warn-strip" class="warn-strip"></div>
+
+        <div id="q-stage" class="q-stage">
+          <div id="q-text" class="q-card"></div>
+          <div id="opts-box"></div>
+        </div>
+
+        <button id="btn-next" class="btn" disabled onclick="nextQuestion()">تأیید و رفتن به سؤال بعد</button>
       </div>
-      <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
-      <div id="warn-strip" class="warn-strip"></div>
-      <div id="q-text" class="q-text"></div>
-      <div id="opts-box"></div>
-      <button id="btn-next" class="btn" disabled onclick="nextQuestion()">تأیید و رفتن به سؤال بعد</button>
-    </div>
 
-    <!-- صفحه پایان و ثبت -->
-    <div id="view-finish" class="hidden">
-      <h1>پایان آزمون</h1>
-      <div id="finish-status">در حال ارسال پاسخ‌ها به سرور معلم... لطفاً صفحه را نبندید.</div>
-      <div id="backup-wrap" class="hidden">
-        <button class="btn" onclick="submitToServer()">تلاش مجدد برای ارسال خودکار</button>
-        <p style="font-size:0.88rem; margin-top:16px;">
-          اگر اینترنت شما اختلال دارد، دکمه‌ی کپی زیر را بزنید و کد پشتیبان را در پیام‌رسان کلاس برای معلم بفرستید:
-        </p>
-        <textarea id="backup-code" class="backup-area selectable" readonly></textarea>
-        <button class="btn btn-success" onclick="copyBackup()">کپی کد پشتیبان</button>
+      <!-- صفحه پایان -->
+      <div id="view-finish" class="hidden">
+        <div id="finish-status">در حال ارسال پاسخ‌ها به سرور معلم... لطفاً صفحه را نبندید.</div>
+        <div id="backup-wrap" class="hidden">
+          <button class="btn" onclick="submitToServer()">تلاش مجدد برای ارسال خودکار</button>
+          <p style="font-size:0.86rem; margin-top:16px; color: var(--text-muted);">
+            در صورت اختلال اینترنت، دکمه‌ی زیر را بزنید و کد پشتیبان را در پیام‌رسان کلاس برای معلم بفرستید:
+          </p>
+          <textarea id="backup-code" class="backup-area selectable" readonly></textarea>
+          <button class="btn btn-success" onclick="copyBackup()">کپی کد پشتیبان</button>
+        </div>
       </div>
     </div>
   </div>
@@ -156,8 +453,8 @@
 <script>
   // ====== تنظیمات معلم ======
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx5LXYiENn9GK4KDakWbukiVyhkpcxCeR-PrupFpa958ICabvfiY7nX3lspeVcbfp-e/exec";
-  const EXAM_STORAGE_KEY = "social5_L5_L8_v1";
-  const EMERGENCY_PIN = "5820"; // فقط در صورت اختلال اینترنت اولیه به دانش‌آموز بدهید
+  const EXAM_STORAGE_KEY = "social5_L5_L8_v2";
+  const EMERGENCY_PIN = "5820";
   // ==========================
 
   const QUESTIONS = [
@@ -217,6 +514,25 @@
       .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1584));
   }
 
+  function normalizeNameKey(name) {
+    return String(name || '').trim()
+      .replace(/ي/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/\s+/g, ' ');
+  }
+
+  function applyWatermark(text) {
+    const layer = document.getElementById('watermark-layer');
+    const safeText = text.replace(/[<>&"']/g, '');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160">
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        fill="rgba(30, 41, 59, 0.085)" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold"
+        transform="rotate(-28 120 80)">${safeText}</text>
+    </svg>`;
+    layer.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+    layer.style.display = 'block';
+  }
+
   function saveState() {
     localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(state));
   }
@@ -251,7 +567,7 @@
         if (state.submitted) {
           showView('view-finish');
           document.getElementById('finish-status').innerHTML =
-            '<div class="box-ok">آزمون شما قبلاً روی این دستگاه ثبت نهایی شده است.</div>';
+            '<div class="box-ok"><strong>آزمون شما قبلاً روی این دستگاه ثبت نهایی شده است.</strong></div>';
           return;
         }
         if (state.finished) {
@@ -275,7 +591,7 @@
       const data = await res.json();
       if (data && data.open) {
         serverDurationMin = Number(data.duration) || 31;
-        document.getElementById('dur-label').textContent = serverDurationMin;
+        document.getElementById('dur-label').textContent = serverDurationMin + ' دقیقه';
         showView('view-login');
       } else {
         document.getElementById('closed-msg').textContent = 'آزمون در حال حاضر توسط معلم غیرفعال (بسته) است.';
@@ -299,10 +615,10 @@
   }
 
   function startExam() {
-    const name = document.getElementById('inp-name').value.trim();
-    const studentId = normalizeDigits(document.getElementById('inp-id').value);
-    if (name.length < 3 || studentId.length < 1) {
-      alert('لطفاً نام کامل و شماره کلاسی یا ۴ رقم آخر کد ملی را وارد کنید.');
+    const rawName = document.getElementById('inp-name').value;
+    const name = normalizeNameKey(rawName);
+    if (name.length < 3 || !name.includes(' ')) {
+      alert('لطفاً نام و نام خانوادگی کامل خود را وارد کنید (مثال: علی رضایی).');
       return;
     }
 
@@ -314,7 +630,7 @@
     const now = Date.now();
     state = {
       name,
-      studentId,
+      studentId: name,
       order,
       index: 0,
       answers: {},
@@ -331,6 +647,8 @@
 
   function resumeExam() {
     showView('view-exam');
+    document.getElementById('header-student').textContent = 'دانش‌آموز: ' + state.name;
+    applyWatermark(state.name);
     history.pushState(null, '', location.href);
     window.onpopstate = function () {
       history.pushState(null, '', location.href);
@@ -351,6 +669,12 @@
 
     document.getElementById('q-counter').textContent = 'سؤال ' + (state.index + 1) + ' از ' + state.order.length;
     document.getElementById('progress-bar').style.width = ((state.index / state.order.length) * 100) + '%';
+
+    const stage = document.getElementById('q-stage');
+    stage.style.animation = 'none';
+    stage.offsetHeight;
+    stage.style.animation = '';
+
     document.getElementById('q-text').textContent = qObj.q;
 
     const optsBox = document.getElementById('opts-box');
@@ -417,7 +741,7 @@
     const backupStr = encodeBackup(payload);
     document.getElementById('backup-code').value = backupStr;
 
-    statusBox.innerHTML = 'در حال ارسال پاسخ‌ها به سرور معلم...';
+    statusBox.innerHTML = '<p><span class="loader-dot"></span>در حال ارسال پاسخ‌ها به سرور معلم...</p>';
     backupWrap.classList.add('hidden');
 
     try {
@@ -435,7 +759,7 @@
         state.submitted = true;
         saveState();
         statusBox.innerHTML =
-          '<div class="box-ok"><strong>پاسخ‌نامه‌ی شما با موفقیت ثبت شد.</strong><br>نتیجه و پاسخنامه پس از پایان زمان کل کلاس توسط معلم اعلام می‌شود.</div>';
+          '<div class="box-ok"><strong>پاسخ‌نامه‌ی شما با موفقیت ثبت شد.</strong><br>نتیجه پس از پایان زمان کل کلاس توسط معلم اعلام می‌شود.</div>';
       } else {
         statusBox.innerHTML = '<div class="box-err">' + (data.error || 'خطا در ثبت آزمون.') + '</div>';
         backupWrap.classList.remove('hidden');
