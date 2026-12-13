@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آزمون مطالعات اجتماعی پایه پنجم (درس ۵ تا ۸)</title>
+  <style>
+    * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+    input, textarea, .selectable { -webkit-user-select: text; user-select: text; }
+    body {
+      margin: 0; padding: 16px;
+      font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
+      background: #f1f5f9; color: #0f172a; line-height: 1.8;
+    }
+    .container {
+      max-width: 680px; margin: 12px auto;
+      background: #ffffff; border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      padding: 22px;
+    }
+    h1 { font-size: 1.2rem; margin: 0 0 8px; color: #1e3a8a; }
+    .meta { font-size: 0.88rem; color: #475569; margin-bottom: 16px; }
+    .rules {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 18px;
+    }
+    .rules ul { margin: 6px 0 0; padding-right: 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: bold; margin: 12px 0 6px; }
+    input[type="text"] {
+      width: 100%; padding: 11px 12px; font-size: 0.95rem; font-family: inherit;
+      border: 1.5px solid #cbd5e1; border-radius: 8px; outline: none;
+    }
+    input[type="text"]:focus { border-color: #2563eb; }
+    .btn {
+      width: 100%; padding: 13px; margin-top: 16px;
+      font-size: 0.98rem; font-weight: bold; font-family: inherit;
+      border: none; border-radius: 10px; cursor: pointer;
+      background: #1d4ed8; color: #fff; transition: background 0.15s;
+    }
+    .btn:hover:not(:disabled) { background: #1e40af; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-secondary { background: #334155; }
+    .btn-success { background: #15803d; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      border-radius: 10px; margin-bottom: 16px; font-size: 0.92rem;
+    }
+    .timer { font-weight: bold; font-size: 1.05rem; direction: ltr; }
+    .timer.danger { color: #fca5a5; }
+    .progress-wrap { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+    .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.25s; }
+    .q-text { font-size: 1.03rem; font-weight: bold; margin-bottom: 16px; color: #0f172a; }
+    .opt {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px; margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px;
+      cursor: pointer; background: #fff; font-size: 0.94rem;
+    }
+    .opt.selected { border-color: #1d4ed8; background: #eff6ff; font-weight: bold; }
+    .opt-dot {
+      min-width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid #64748b; margin-top: 4px;
+    }
+    .opt.selected .opt-dot { border-color: #1d4ed8; background: #1d4ed8; box-shadow: inset 0 0 0 4px #fff; }
+    .warn-strip {
+      background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.84rem;
+      margin-bottom: 12px; display: none;
+    }
+    .box-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 16px; border-radius: 10px; }
+    .box-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: 10px; }
+    .backup-area {
+      width: 100%; height: 90px; margin-top: 10px; padding: 8px;
+      font-family: monospace; font-size: 0.82rem; direction: ltr;
+      border: 1px solid #94a3b8; border-radius: 8px; background: #f8fafc;
+    }
+    .hidden { display: none; }
+    .small-link {
+      background: none; border: none; color: #475569; text-decoration: underline;
+      font-family: inherit; font-size: 0.84rem; cursor: pointer; margin-top: 12px;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false">
+  <div class="container">
+    <!-- صفحه بررسی وضعیت -->
+    <div id="view-loading">
+      <h1>آزمون مطالعات اجتماعی پایه پنجم</h1>
+      <p class="meta">در حال بررسی وضعیت فعال بودن آزمون از سرور...</p>
+    </div>
+
+    <!-- صفحه بسته بودن یا خطای اتصال اولیه -->
+    <div id="view-closed" class="hidden">
+      <h1>آزمون در دسترس نیست</h1>
+      <div id="closed-msg" class="box-err"></div>
+      <button class="btn" onclick="checkStatus()">تلاش مجدد</button>
+      <div id="emergency-wrap" class="hidden">
+        <button class="small-link" onclick="document.getElementById('pin-box').classList.toggle('hidden')">ورود با رمز اضطراری معلم</button>
+        <div id="pin-box" class="hidden">
+          <label for="pin-input">رمز اضطراری شروع آزمون:</label>
+          <input type="text" id="pin-input" inputmode="numeric" placeholder="رمز ۴ رقمی اعلامی معلم" />
+          <button class="btn btn-secondary" onclick="unlockEmergency()">باز کردن صفحه ورود</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحه ورود مشخصات دانش‌آموز -->
+    <div id="view-login" class="hidden">
+      <h1>آزمون مطالعات اجتماعی پایه پنجم (درس ۵ تا ۸)</h1>
+      <div class="meta">تعداد: ۲۸ سؤال | بارم کل: ۲۰ نمره | مدت زمان: <span id="dur-label">31</span> دقیقه</div>
+      <div class="rules">
+        <strong>قوانین الزامی پیش از شروع:</strong>
+        <ul>
+          <li>امکان بازگشت به سؤال قبل وجود ندارد؛ پیش از زدن دکمه‌ی بعدی انتخاب خود را بررسی کنید.</li>
+          <li>با پایان زمان، برگه به صورت خودکار بسته و ثبت می‌شود.</li>
+          <li>خروج از صفحه‌ی آزمون یا رفتن به برنامه‌ی دیگر، در کارنامه‌ی معلم ثبت می‌شود.</li>
+          <li>هر دانش‌آموز فقط یک بار مجاز به شرکت در آزمون است.</li>
+        </ul>
+      </div>
+      <label for="inp-name">نام و نام خانوادگی کامل:</label>
+      <input type="text" id="inp-name" placeholder="مثال: علی رضایی" autocomplete="off" />
+      <label for="inp-id">شماره کلاسی یا ۴ رقم آخر کد ملی:</label>
+      <input type="text" id="inp-id" inputmode="numeric" placeholder="فقط عدد وارد کنید" autocomplete="off" />
+      <button class="btn" onclick="startExam()">شروع آزمون</button>
+    </div>
+
+    <!-- صفحه آزمون -->
+    <div id="view-exam" class="hidden">
+      <div class="topbar">
+        <span id="q-counter">سؤال ۱ از ۲۸</span>
+        <span id="timer" class="timer">31:00</span>
+      </div>
+      <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="warn-strip" class="warn-strip"></div>
+      <div id="q-text" class="q-text"></div>
+      <div id="opts-box"></div>
+      <button id="btn-next" class="btn" disabled onclick="nextQuestion()">تأیید و رفتن به سؤال بعد</button>
+    </div>
+
+    <!-- صفحه پایان و ثبت -->
+    <div id="view-finish" class="hidden">
+      <h1>پایان آزمون</h1>
+      <div id="finish-status">در حال ارسال پاسخ‌ها به سرور معلم... لطفاً صفحه را نبندید.</div>
+      <div id="backup-wrap" class="hidden">
+        <button class="btn" onclick="submitToServer()">تلاش مجدد برای ارسال خودکار</button>
+        <p style="font-size:0.88rem; margin-top:16px;">
+          اگر اینترنت شما اختلال دارد، دکمه‌ی کپی زیر را بزنید و کد پشتیبان را در پیام‌رسان کلاس برای معلم بفرستید:
+        </p>
+        <textarea id="backup-code" class="backup-area selectable" readonly></textarea>
+        <button class="btn btn-success" onclick="copyBackup()">کپی کد پشتیبان</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== تنظیمات معلم ======
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx5LXYiENn9GK4KDakWbukiVyhkpcxCeR-PrupFpa958ICabvfiY7nX3lspeVcbfp-e/exec";
+  const EXAM_STORAGE_KEY = "social5_L5_L8_v1";
+  const EMERGENCY_PIN = "5820"; // فقط در صورت اختلال اینترنت اولیه به دانش‌آموز بدهید
+  // ==========================
+
+  const QUESTIONS = [
+    { id: 1, q: "در یک شهر کوچک در طول یک سال، ۱۸۰ نوزاد متولد شده و ۲۱۰ نفر از ساکنان آن فوت کرده‌اند. با فرض اینکه هیچ‌کس به این شهر وارد یا از آن خارج نشده باشد، چه تغییری در جمعیت آن رخ داده است؟", opts: [{k:"a",t:"جمعیت افزایش یافته است"},{k:"b",t:"جمعیت ثابت مانده است"},{k:"c",t:"جمعیت دو برابر شده است"},{k:"d",t:"جمعیت کاهش یافته است"}] },
+    { id: 2, q: "بر اساس متن کتاب درسی، کدام مورد از فواید افزایش جمعیت و زیاد بودن تعداد جوانان در کشور به شمار می‌آید؟", opts: [{k:"a",t:"فراهم شدن نیروی بیشتر برای کار، پیشرفت علمی کشور و دفاع از مرزها"},{k:"b",t:"کاهش نیاز کشور به ساخت مدرسه، دانشگاه و مراکز درمانی"},{k:"c",t:"یکسان شدن پراکندگی جمعیت در بیابان‌های مرکزی و مناطق ساحلی"},{k:"d",t:"کاهش تعداد کارخانه‌های تولیدی و بی‌نیازی از منابع آب شیرین"}] },
+    { id: 3, q: "در نمودار رشد جمعیت ایران در کتاب درسی، هر آدمک نشان‌دهنده‌ی ۵ میلیون نفر است. با توجه به این راهنما، جمعیت ۶۰ میلیون نفری ایران در سال ۱۳۷۵ با چند آدمک نمایش داده شده است؟", opts: [{k:"a",t:"۶ آدمک"},{k:"b",t:"۱۰ آدمک"},{k:"c",t:"۱۲ آدمک"},{k:"d",t:"۱۵ آدمک"}] },
+    { id: 4, q: "کدام ناحیه‌ی جمعیتی ایران با وجود وسعت کم، به دلیل آب‌وهوای مساعد، باران کافی و خاک حاصلخیز، جمعیت زیادی را در خود جای داده است؟", opts: [{k:"a",t:"ناحیه‌ی تهران و اطراف آن"},{k:"b",t:"ناحیه‌ی کناره‌ی دریای خزر"},{k:"c",t:"نواحی داخلی و کویری ایران"},{k:"d",t:"کوهپایه‌های زاگرس و خراسان"}] },
+    { id: 5, q: "گروهی از ساکنان «ناحیه‌ی الف» به دلیل خشکسالی، کمبود آب و نبود شغل در حال مهاجرت به «ناحیه‌ی ب» هستند. کدام اقدام در «ناحیه‌ی الف» می‌تواند به ماندگاری مردم و جلوگیری از مهاجرت آن‌ها کمک کند؟", opts: [{k:"a",t:"احداث فروشگاه‌های بزرگ‌تر در ناحیه‌ی ب"},{k:"b",t:"گسترش کارخانه‌های اطراف کلان‌شهرهای ناحیه‌ی ب"},{k:"c",t:"انتقال مراکز درمانی و مدارس ناحیه‌ی الف به مرکز استان"},{k:"d",t:"مهار و ذخیره‌سازی آب و ایجاد فرصت‌های شغلی در ناحیه‌ی الف"}] },
+    { id: 6, q: "بر اساس تعریف کتاب درسی، به «مجموعه‌ی افرادی که در یک جا زندگی می‌کنند» چه می‌گویند؟", opts: [{k:"a",t:"مهاجرت"},{k:"b",t:"جمعیت"},{k:"c",t:"بازرگانی"},{k:"d",t:"سرشماری"}] },
+    { id: 7, q: "هرچه از نواحی مرکزی و کویری ایران به سمت کوهپایه‌های البرز و زاگرس پیش برویم، تعداد شهرها و روستاهای پرجمعیت چه تغییری می‌کند و چرا؟", opts: [{k:"a",t:"بیشتر می‌شود؛ به دلیل آب‌وهوای معتدل، خاک آبرفتی و وجود معادن"},{k:"b",t:"کمتر می‌شود؛ به دلیل سرمای شدید و نبود راه ارتباطی"},{k:"c",t:"تغییری نمی‌کند؛ زیرا جمعیت در همه‌ی ایران به طور یکسان پراکنده شده است"},{k:"d",t:"کمتر می‌شود؛ به دلیل زمین‌های شور و بارندگی بسیار کم"}] },
+    { id: 8, q: "ترتیب صحیح مراحل تشکیل یک رود از آغاز تا پایان در کدام گزینه آمده است؟", opts: [{k:"a",t:"جویبار ← سرچشمه‌ی رود ← دهانه‌ی رود ← رود"},{k:"b",t:"سرچشمه‌ی رود ← رود ← جویبار ← دهانه‌ی رود"},{k:"c",t:"سرچشمه‌ی رود ← جویبار ← رود ← دهانه‌ی رود"},{k:"d",t:"دهانه‌ی رود ← جویبار ← سرچشمه‌ی رود ← رود"}] },
+    { id: 9, q: "چرا میزان تبخیر و آلودگی آب در «قنات» بسیار کمتر از جوی‌های روباز است؟", opts: [{k:"a",t:"زیرا آب قنات از طریق تونل زیرزمینی جریان دارد و در معرض نور خورشید و آلودگی سطحی نیست"},{k:"b",t:"زیرا آب قنات شور است و در برابر گرمای هوا و تابش آفتاب تبخیر نمی‌شود"},{k:"c",t:"زیرا آب قنات با پمپ و تلمبه‌های برقی به سرعت به سطح زمین کشیده می‌شود"},{k:"d",t:"زیرا قنات تنها در ارتفاعات بسیار سرد و بالای قله‌های برفی حفر می‌شود"}] },
+    { id: 10, q: "با توجه به نقشه‌ی پراکندگی رودهای ایران، کدام جمله درست است؟", opts: [{k:"a",t:"سفیدرود از به هم پیوستن دو رود قزل‌اوزن و شاهرود به وجود می‌آید"},{k:"b",t:"رودهای زرینه‌رود و سیمینه‌رود به دریای خزر می‌ریزند"},{k:"c",t:"آب مصرفی مردم شهر تهران از رودهای کارون و زاینده‌رود تأمین می‌شود"},{k:"d",t:"رود کارون از شهر اصفهان و زاینده‌رود از شهر اهواز عبور می‌کند"}] },
+    { id: 11, q: "آب برخی از رودهای ایران برای کشاورزی مناسب نیست. علت اصلی این موضوع چیست؟", opts: [{k:"a",t:"این رودها از سرچشمه‌های کوهستانی بسیار سرد جاری می‌شوند"},{k:"b",t:"این رودها در مسیر خود از نمکزارها عبور می‌کنند و آب آن‌ها شور می‌شود"},{k:"c",t:"بر روی این رودها سد مخزنی و توربین تولید برق ساخته شده است"},{k:"d",t:"آب این رودها با روش آبیاری قطره‌ای به زمین‌های زراعی هدایت می‌شود"}] },
+    { id: 12, q: "بر اساس جدول استاندارد مصرف روزانه‌ی آب خانگی با سقف ۱۵۰ لیتر برای هر نفر، بیشترین میزان مصرف آب در خانه مربوط به کدام دو بخش است؟", opts: [{k:"a",t:"آشامیدن و پخت‌وپز"},{k:"b",t:"کولر و نظافت خانه"},{k:"c",t:"حمام و دستشویی و توالت"},{k:"d",t:"ظرف‌شویی و لباس‌شویی"}] },
+    { id: 13, q: "میزان متوسط بارندگی سالانه در ایران چقدر است و این موضوع چه نتیجه‌ای دارد؟", opts: [{k:"a",t:"بیش از ۸۰۰ میلی‌متر است و ایران از کشورهای پرآب جهان است"},{k:"b",t:"کمتر از ۲۵۰ میلی‌متر است و ایران از کشورهای کم‌آب دنیا به حساب می‌آید"},{k:"c",t:"دقیقاً ۵۰۰ میلی‌متر است و همه‌ی رودهای ایران دائمی و پرآب هستند"},{k:"d",t:"کمتر از ۱۵۰ میلی‌متر است و هیچ رودی در ایران به دریا نمی‌ریزد"}] },
+    { id: 14, q: "کدام گزینه به طور کامل شامل عواملی است که موجب آلودگی آب رودخانه‌ها می‌شوند؟", opts: [{k:"a",t:"ذوب برف کوهستان‌ها، چرخش توربین سدها و آبیاری قطره‌ای"},{k:"b",t:"حفر مادرچاه قنات، خروج آب از چشمه و ایجاد حوضچه‌ی ذخیره"},{k:"c",t:"ورود فاضلاب خانگی، پساب کارخانه‌ها، سموم کشاورزی و ریختن زباله"},{k:"d",t:"تبخیر آب در تابستان، عبور رود از دشت‌های آبرفتی و کاشت درخت"}] },
+    { id: 15, q: "در کدام گزینه، مواد اولیه‌ی لازم برای تولید و بسته‌بندی کالای مقابل آن بر اساس کاربرگه‌ی شماره‌ی ۵ به درستی نوشته شده است؟", opts: [{k:"a",t:"مداد: چوب و پلاستیک"},{k:"b",t:"پتو: چرم و فولاد"},{k:"c",t:"ماکارونی: شیر و کاغذ"},{k:"d",t:"رب گوجه‌فرنگی: گوجه‌فرنگی و ورقه‌ی فلزی"}] },
+    { id: 16, q: "قانون صاحبان کارخانه‌ها را موظف کرده است همه‌ی کارگران و کارمندان خود را بیمه‌ی تأمین اجتماعی کنند. مهم‌ترین فایده‌ی این بیمه برای کارکنان چیست؟", opts: [{k:"a",t:"افزایش سرعت ماشین‌آلات و تولید انبوه در سالن‌های کارخانه"},{k:"b",t:"دریافت پول برای گذراندن زندگی پس از بازنشستگی یا جبران ضرر در حوادث ناشی از کار"},{k:"c",t:"تأمین مواد اولیه‌ی ارزان‌تر از معادن برای کارخانه‌های تولیدی"},{k:"d",t:"کاهش تعداد کارکنان اداری و جایگزینی آن‌ها با دستگاه‌های خودکار"}] },
+    { id: 17, q: "کدام گزینه فقط شامل «صنایع مادر» است که کالاهای آن‌ها به طور مستقیم توسط مردم خریداری نمی‌شود و در کارخانه‌های دیگر به کار می‌رود؟", opts: [{k:"a",t:"فولاد، کفش و قند و شکر"},{k:"b",t:"پارچه‌بافی، فرش و پتروشیمی"},{k:"c",t:"پتروشیمی، ذوب‌آهن و ماشین‌سازی"},{k:"d",t:"ذوب‌آهن، لوازم خانگی و ماشین‌سازی"}] },
+    { id: 18, q: "کدام جمله درباره‌ی معادن و صنایع مادر ایران درست است؟", opts: [{k:"a",t:"در کارخانه‌های پتروشیمی، نفت و گاز به مواد شیمیایی برای تولید رنگ، لاستیک و شوینده تبدیل می‌شود"},{k:"b",t:"سنگ آهن کارخانه‌ی ذوب‌آهن اصفهان از معدن سرچشمه‌ی کرمان تأمین می‌شود"},{k:"c",t:"اولین کارخانه‌ی ذوب‌آهن ایران در نزدیکی شهر تبریز ساخته شده است"},{k:"d",t:"معدن مس سرچشمه در استان یزد قرار دارد و بزرگ‌ترین معدن سنگ آهن کشور است"}] },
+    { id: 19, q: "بر اساس نمودار کارگاه‌های صنعتی ایران، استان تهران بیشترین صنایع مصرفی را در خود جای داده است. مهم‌ترین دلیل تأسیس صنایع مصرفی فراوان در اطراف شهرهای بزرگ چیست؟", opts: [{k:"a",t:"وجود معادن بزرگ مس و سنگ آهن در داخل شهرهای بزرگ"},{k:"b",t:"وجود جمعیت زیاد به عنوان بازار مصرف بزرگ و دسترسی آسان به نیروی کار"},{k:"c",t:"نبود راه‌های ارتباطی میان شهرهای بزرگ و روستاهای اطراف"},{k:"d",t:"پایین بودن میزان بارندگی و گستردگی بیابان در اطراف کلان‌شهرها"}] },
+    { id: 20, q: "در کارخانه، کارگران به کمک ماشین‌آلات در مواد اولیه تغییراتی به وجود می‌آورند و آن‌ها را به کالاهای مورد نیاز تبدیل می‌کنند. به این فعالیت چه می‌گویند؟", opts: [{k:"a",t:"کشاورزی"},{k:"b",t:"بازرگانی"},{k:"c",t:"صنعت"},{k:"d",t:"صادرات"}] },
+    { id: 21, q: "بر اساس نمودار کتاب درسی، یک کارخانه برای تولید کالا علاوه بر «مواد اولیه» به کدام مجموعه از عوامل نیاز دارد؟", opts: [{k:"a",t:"سرمایه، دانش و فناوری، نیروی کار و ماشین‌آلات و ابزار"},{k:"b",t:"بارندگی فراوان، رودهای دائمی، چشمه و قنات"},{k:"c",t:"آزادراه، قطار شهری، بندر و فرودگاه"},{k:"d",t:"فروشگاه بزرگ، بیمارستان مجهز و پارک تفریحی"}] },
+    { id: 22, q: "در کلان‌شهرها، کدام اقدام زیر بیشترین تأثیر را در کاهش ترافیک، کاهش آلودگی هوا و صرفه‌جویی در انرژی دارد؟", opts: [{k:"a",t:"افزایش خودروهای شخصی تک‌سرنشین و حذف خطوط اتوبوس"},{k:"b",t:"تردد پیوسته با تاکسی دربست برای انجام کارهای بانکی و اداری"},{k:"c",t:"استفاده از قطار شهری یا مترو و انجام کارها و خریدها از طریق اینترنت"},{k:"d",t:"ممنوع کردن حرکت دوچرخه و محدود کردن ساعت کار مترو"}] },
+    { id: 23, q: "با توجه به تصویر کارخانه‌ی کمپوت‌سازی در کتاب درسی، این کارخانه برای انجام کدام مجموعه از کارها به راه و وسایل حمل‌ونقل نیاز دارد؟", opts: [{k:"a",t:"حمل میوه از باغ به کارخانه، رفت‌وآمد کارگران و ارسال کمپوت به فروشگاه‌ها"},{k:"b",t:"استخراج سنگ آهن از معدن، انتقال به کوره و ساخت ماشین‌آلات سنگین"},{k:"c",t:"حفر مادرچاه قنات، ساخت توربین سد و آبیاری قطره‌ای مزارع"},{k:"d",t:"سرشماری جمعیت مدرسه، ثبت نام اینترنتی و صدور بیمه‌ی کارگران"}] },
+    { id: 24, q: "استان گیلان برنج و چای تولیدی خود را برای فروش به سایر نقاط کشور می‌فرستد و از نواحی دیگر خرما، پسته و نفت خریداری می‌کند. به ترتیب، فرستادن چای و ورود خرما برای استان گیلان چه نام دارد؟", opts: [{k:"a",t:"واردات – صادرات"},{k:"b",t:"بازرگانی – صنعت مادر"},{k:"c",t:"تولید دستی – مصرف خانگی"},{k:"d",t:"صادرات – واردات"}] },
+    { id: 25, q: "تفاوت اصلی «آزادراه» با جاده‌های معمولی چیست و این ویژگی چه نتیجه‌ای دارد؟", opts: [{k:"a",t:"آزادراه فقط برای حرکت قطارهای باری است و خودروها وارد آن نمی‌شوند"},{k:"b",t:"در آزادراه مسیر رفت و برگشت با مانع از هم جدا شده و خطر تصادف خودروها از روبه‌رو کمتر است"},{k:"c",t:"آزادراه بدون آسفالت است و تنها در مناطق روستایی ساخته می‌شود"},{k:"d",t:"در آزادراه به دلیل عرض کم، خودروها فقط با سرعت پایین حرکت می‌کنند"}] },
+    { id: 26, q: "بر اساس نکات ایمنی سفرهای جاده‌ای در کتاب درسی، کدام جمله نادرست است؟", opts: [{k:"a",t:"اغلب تصادف‌های جاده‌ای در اثر سرعت غیرمجاز رخ می‌دهند"},{k:"b",t:"صحبت با تلفن همراه و خوردن و آشامیدن حین رانندگی باعث بروز حادثه می‌شود"},{k:"c",t:"رانندگی با سرعت زیاد نشانه‌ی مهارت و شجاعت راننده نیست"},{k:"d",t:"بستن کمربند ایمنی تنها برای راننده و سرنشین صندلی جلو لازم است"}] },
+    { id: 27, q: "به خرید و فروش کالا در داخل یک کشور یا با کشورهای دیگر چه می‌گویند؟", opts: [{k:"a",t:"بازرگانی"},{k:"b",t:"حمل‌ونقل"},{k:"c",t:"صنعت مادر"},{k:"d",t:"سرشماری"}] },
+    { id: 28, q: "حمل‌ونقل زمینی از کدام دو طریق انجام می‌شود و با توجه به نقشه‌ی راه‌های اصلی زمینی کشور، کدام مسیر دارای «آزادراه» است؟", opts: [{k:"a",t:"هوایی و آبی – مسیر زاهدان به چابهار"},{k:"b",t:"جاده‌ای و راه‌آهن – مسیر تهران به قم و اصفهان"},{k:"c",t:"جاده‌ای و دریایی – مسیر بیرجند به زابل"},{k:"d",t:"راه‌آهن و هوایی – مسیر سرخس به مشهد"}] }
+  ];
+
+  let serverDurationMin = 31;
+  let state = null;
+  let selectedChoiceKey = null;
+  let timerInterval = null;
+
+  function showView(id) {
+    ['view-loading','view-closed','view-login','view-exam','view-finish'].forEach(v => {
+      document.getElementById(v).classList.toggle('hidden', v !== id);
+    });
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function normalizeDigits(str) {
+    return String(str || '').trim()
+      .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 1728))
+      .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1584));
+  }
+
+  function saveState() {
+    localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function encodeBackup(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return 'EX5-' + btoa(bin);
+  }
+
+  function buildPayload() {
+    let ansStr = '';
+    for (let id = 1; id <= 28; id++) {
+      ansStr += state.answers[id] || '-';
+    }
+    const elapsedSec = Math.max(1, Math.round(((state.finishTime || Date.now()) - state.startTime) / 1000));
+    return {
+      n: state.name,
+      i: state.studentId,
+      a: ansStr,
+      s: state.switches,
+      d: elapsedSec
+    };
+  }
+
+  async function checkStatus() {
+    const saved = localStorage.getItem(EXAM_STORAGE_KEY);
+    if (saved) {
+      try {
+        state = JSON.parse(saved);
+        if (state.submitted) {
+          showView('view-finish');
+          document.getElementById('finish-status').innerHTML =
+            '<div class="box-ok">آزمون شما قبلاً روی این دستگاه ثبت نهایی شده است.</div>';
+          return;
+        }
+        if (state.finished) {
+          showView('view-finish');
+          submitToServer();
+          return;
+        }
+        if (state.started) {
+          resumeExam();
+          return;
+        }
+      } catch (e) {}
+    }
+
+    showView('view-loading');
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const res = await fetch(WEB_APP_URL + '?action=status&t=' + Date.now(), { signal: controller.signal });
+      clearTimeout(timeoutId);
+      const data = await res.json();
+      if (data && data.open) {
+        serverDurationMin = Number(data.duration) || 31;
+        document.getElementById('dur-label').textContent = serverDurationMin;
+        showView('view-login');
+      } else {
+        document.getElementById('closed-msg').textContent = 'آزمون در حال حاضر توسط معلم غیرفعال (بسته) است.';
+        document.getElementById('emergency-wrap').classList.add('hidden');
+        showView('view-closed');
+      }
+    } catch (err) {
+      document.getElementById('closed-msg').textContent = 'ارتباط با سرور آزمون برقرار نشد. اینترنت خود را بررسی کنید و دوباره بزنید.';
+      document.getElementById('emergency-wrap').classList.remove('hidden');
+      showView('view-closed');
+    }
+  }
+
+  function unlockEmergency() {
+    const pin = normalizeDigits(document.getElementById('pin-input').value);
+    if (pin === EMERGENCY_PIN) {
+      showView('view-login');
+    } else {
+      alert('رمز اضطراری اشتباه است.');
+    }
+  }
+
+  function startExam() {
+    const name = document.getElementById('inp-name').value.trim();
+    const studentId = normalizeDigits(document.getElementById('inp-id').value);
+    if (name.length < 3 || studentId.length < 1) {
+      alert('لطفاً نام کامل و شماره کلاسی یا ۴ رقم آخر کد ملی را وارد کنید.');
+      return;
+    }
+
+    const order = shuffle(QUESTIONS.map(q => ({
+      id: q.id,
+      optKeys: shuffle(['a', 'b', 'c', 'd'])
+    })));
+
+    const now = Date.now();
+    state = {
+      name,
+      studentId,
+      order,
+      index: 0,
+      answers: {},
+      switches: 0,
+      startTime: now,
+      endTime: now + serverDurationMin * 60 * 1000,
+      started: true,
+      finished: false,
+      submitted: false
+    };
+    saveState();
+    resumeExam();
+  }
+
+  function resumeExam() {
+    showView('view-exam');
+    history.pushState(null, '', location.href);
+    window.onpopstate = function () {
+      history.pushState(null, '', location.href);
+    };
+    updateWarnStrip();
+    renderQuestion();
+    startTimer();
+  }
+
+  function renderQuestion() {
+    if (state.index >= state.order.length) {
+      finishExam();
+      return;
+    }
+    selectedChoiceKey = null;
+    const item = state.order[state.index];
+    const qObj = QUESTIONS.find(x => x.id === item.id);
+
+    document.getElementById('q-counter').textContent = 'سؤال ' + (state.index + 1) + ' از ' + state.order.length;
+    document.getElementById('progress-bar').style.width = ((state.index / state.order.length) * 100) + '%';
+    document.getElementById('q-text').textContent = qObj.q;
+
+    const optsBox = document.getElementById('opts-box');
+    optsBox.innerHTML = '';
+    item.optKeys.forEach(k => {
+      const optObj = qObj.opts.find(o => o.k === k);
+      const div = document.createElement('div');
+      div.className = 'opt';
+      div.innerHTML = '<span class="opt-dot"></span><span>' + optObj.t + '</span>';
+      div.onclick = () => {
+        document.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedChoiceKey = k;
+        document.getElementById('btn-next').disabled = false;
+      };
+      optsBox.appendChild(div);
+    });
+
+    const btn = document.getElementById('btn-next');
+    btn.disabled = true;
+    btn.textContent = (state.index === state.order.length - 1) ? 'ثبت نهایی آزمون' : 'تأیید و رفتن به سؤال بعد';
+  }
+
+  function nextQuestion() {
+    if (!selectedChoiceKey) return;
+    const item = state.order[state.index];
+    state.answers[item.id] = selectedChoiceKey;
+    state.index++;
+    saveState();
+    renderQuestion();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    function tick() {
+      const left = Math.max(0, Math.floor((state.endTime - Date.now()) / 1000));
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      const el = document.getElementById('timer');
+      el.textContent = m + ':' + s;
+      el.classList.toggle('danger', left <= 300);
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        finishExam();
+      }
+    }
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function finishExam() {
+    clearInterval(timerInterval);
+    state.finished = true;
+    state.finishTime = state.finishTime || Date.now();
+    saveState();
+    showView('view-finish');
+    submitToServer();
+  }
+
+  async function submitToServer() {
+    const statusBox = document.getElementById('finish-status');
+    const backupWrap = document.getElementById('backup-wrap');
+    const payload = buildPayload();
+    const backupStr = encodeBackup(payload);
+    document.getElementById('backup-code').value = backupStr;
+
+    statusBox.innerHTML = 'در حال ارسال پاسخ‌ها به سرور معلم...';
+    backupWrap.classList.add('hidden');
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      const data = await res.json();
+      if (data && data.ok) {
+        state.submitted = true;
+        saveState();
+        statusBox.innerHTML =
+          '<div class="box-ok"><strong>پاسخ‌نامه‌ی شما با موفقیت ثبت شد.</strong><br>نتیجه و پاسخنامه پس از پایان زمان کل کلاس توسط معلم اعلام می‌شود.</div>';
+      } else {
+        statusBox.innerHTML = '<div class="box-err">' + (data.error || 'خطا در ثبت آزمون.') + '</div>';
+        backupWrap.classList.remove('hidden');
+      }
+    } catch (err) {
+      statusBox.innerHTML =
+        '<div class="box-err">ارتباط با سرور برای ثبت خودکار برقرار نشد (احتمالاً به دلیل اختلال اینترنت). پاسخ‌های شما محفوظ است.</div>';
+      backupWrap.classList.remove('hidden');
+    }
+  }
+
+  function copyBackup() {
+    const area = document.getElementById('backup-code');
+    area.select();
+    area.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(area.value).then(() => {
+      alert('کد پشتیبان کپی شد. آن را برای معلم ارسال کنید.');
+    }).catch(() => {
+      document.execCommand('copy');
+      alert('کد پشتیبان کپی شد.');
+    });
+  }
+
+  function updateWarnStrip() {
+    const strip = document.getElementById('warn-strip');
+    if (state && state.switches > 0) {
+      strip.style.display = 'block';
+      strip.textContent = 'هشدار: تعداد ' + state.switches + ' بار خروج از صفحه‌ی آزمون برای شما ثبت شده است.';
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state && state.started && !state.finished) {
+      state.switches++;
+      saveState();
+      updateWarnStrip();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey && ['c','u','s','p'].includes(e.key.toLowerCase())) || e.key === 'F12') {
+      e.preventDefault();
+    }
+  });
+
+  checkStatus();
+</script>
+</body>
+</html>
