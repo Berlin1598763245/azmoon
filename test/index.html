@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آزمون آزمایشی آمادگی کلاس پنجم</title>
+  <style>
+    :root {
+      --primary: #0284c7; --primary-dark: #0369a1; --primary-light: #e0f2fe;
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+      --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569;
+      --border: #e2e8f0; --danger: #dc2626; --success: #16a34a;
+    }
+    * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+    input, textarea, .selectable { -webkit-user-select: text; user-select: text; }
+    body {
+      margin: 0; min-height: 100vh; padding: 16px 12px 32px;
+      font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-grad); color: var(--text-main); line-height: 1.85;
+      display: flex; align-items: flex-start; justify-content: center;
+    }
+    #watermark-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; display: none; }
+    .app-shell {
+      width: 100%; max-width: 640px; margin: 8px auto; background: var(--card-bg);
+      border-radius: 22px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      overflow: hidden; position: relative; z-index: 1;
+    }
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
+      color: #ffffff; padding: 20px 24px;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.18);
+      padding: 3px 12px; border-radius: 99px; font-size: 0.78rem; margin-bottom: 6px;
+    }
+    .hero-header h1 { font-size: 1.18rem; margin: 0; }
+    .hero-sub { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+    .content-body { padding: 22px; }
+    .rules-card {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-right: 4px solid #0284c7;
+      color: #0c4a6e; padding: 12px 15px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 18px;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: bold; margin: 12px 0 7px; }
+    input[type="text"] {
+      width: 100%; padding: 13px 14px; font-size: 0.96rem; font-family: inherit;
+      border: 2px solid #cbd5e1; border-radius: 12px; outline: none; background: #f8fafc;
+    }
+    input[type="text"]:focus { border-color: var(--primary); background: #fff; }
+    .btn {
+      width: 100%; padding: 14px; margin-top: 16px; font-size: 0.98rem; font-weight: bold;
+      font-family: inherit; border: none; border-radius: 13px; cursor: pointer;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #fff;
+    }
+    .btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    .btn-success { background: #16a34a; }
+    .exam-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .q-badge { background: var(--primary-light); color: var(--primary-dark); font-weight: bold; font-size: 0.88rem; padding: 6px 14px; border-radius: 99px; }
+    .timer-pill { background: #0f172a; color: #fff; font-weight: bold; font-size: 1rem; padding: 6px 15px; border-radius: 99px; direction: ltr; }
+    .q-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 15px; font-weight: bold; }
+    .opt {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; margin-bottom: 10px;
+      border: 2px solid #e2e8f0; border-radius: 13px; cursor: pointer; background: #fff; font-size: 0.94rem;
+    }
+    .opt.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); font-weight: bold; }
+    .opt-dot { min-width: 20px; height: 20px; border-radius: 50%; border: 2px solid #94a3b8; margin-top: 4px; }
+    .opt.selected .opt-dot { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 4px #fff; }
+    .warn-strip { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 9px 13px; border-radius: 10px; font-size: 0.83rem; margin-bottom: 14px; display: none; }
+    .box-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 18px; border-radius: 14px; text-align: center; }
+    .box-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: 14px; }
+    .backup-area { width: 100%; height: 85px; margin-top: 10px; padding: 8px; font-family: monospace; font-size: 0.8rem; direction: ltr; border: 1px solid #94a3b8; border-radius: 10px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body oncontextmenu="return false">
+  <div id="watermark-layer"></div>
+  <div class="app-shell">
+    <div class="hero-header">
+      <div class="hero-badge">تمرین آموزشی • بدون نمره کلاسی</div>
+      <h1>آزمون آزمایشی آمادگی امتحان فردا</h1>
+      <div class="hero-sub" id="header-student">تست اتصال و آشنایی با محیط آزمون</div>
+    </div>
+
+    <div class="content-body">
+      <div id="view-loading"><p>در حال اتصال به سرور...</p></div>
+      <div id="view-closed" class="hidden">
+        <div id="closed-msg" class="box-err"></div>
+        <button class="btn" onclick="checkStatus()">تلاش مجدد</button>
+      </div>
+
+      <div id="view-login" class="hidden">
+        <div class="rules-card">
+          <strong>هدف این آزمون آزمایشی (۴ سؤال - ۳ دقیقه):</strong><br>
+          آشنایی با صفحه‌ی آزمون، عدم بازگشت به سؤال قبل و اطمینان از سالم بودن اینترنت گوشی شما برای امتحان اصلی فردا.
+        </div>
+        <label for="inp-name">نام و نام خانوادگی خود را بنویسید:</label>
+        <input type="text" id="inp-name" placeholder="مثال: علی رضایی" autocomplete="off" />
+        <button class="btn" onclick="startExam()">شروع آزمون آزمایشی</button>
+      </div>
+
+      <div id="view-exam" class="hidden">
+        <div class="exam-topbar">
+          <span id="q-counter" class="q-badge">سؤال ۱ از ۴</span>
+          <span id="timer" class="timer-pill">03:00</span>
+        </div>
+        <div id="warn-strip" class="warn-strip"></div>
+        <div id="q-text" class="q-card"></div>
+        <div id="opts-box"></div>
+        <button id="btn-next" class="btn" disabled onclick="nextQuestion()">تأیید و رفتن به سؤال بعد</button>
+      </div>
+
+      <div id="view-finish" class="hidden">
+        <div id="finish-status">در حال ارسال پاسخ‌ها به معلم...</div>
+        <div id="backup-wrap" class="hidden">
+          <button class="btn" onclick="submitToServer()">تلاش مجدد برای ارسال</button>
+          <textarea id="backup-code" class="backup-area selectable" readonly></textarea>
+          <button class="btn btn-success" onclick="copyBackup()">کپی کد پشتیبان</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx5LXYiENn9GK4KDakWbukiVyhkpcxCeR-PrupFpa958ICabvfiY7nX3lspeVcbfp-e/exec";
+  const EXAM_STORAGE_KEY = "social5_test_practice_v1";
+
+  const QUESTIONS = [
+    { id: 1, q: "پایتخت کشور عزیزمان ایران کدام شهر است؟", opts: [{k:"a",t:"اصفهان"},{k:"b",t:"مشهد"},{k:"c",t:"شیراز"},{k:"d",t:"تهران"}] },
+    { id: 2, q: "برای اینکه هنگام امتحان آنلاین ارتباط اینترنت قطع نشود و صفحه سریع باز شود، چه کاری باید انجام دهیم؟", opts: [{k:"a",t:"فیلترشکن (VPN) گوشی را خاموش کنیم"},{k:"b",t:"همزمان چند فیلم دانلود کنیم"},{k:"c",t:"صفحه مرورگر را ببندیم"},{k:"d",t:"حالت هواپیما را روشن کنیم"}] },
+    { id: 3, q: "اگر در هنگام آزمون اصلی از صفحه خارج شویم و به برنامه دیگری برویم، چه اتفاقی می‌افتد؟", opts: [{k:"a",t:"هیچ اتفاقی نمی‌افتد"},{k:"b",t:"به نمره ما اضافه می‌شود"},{k:"c",t:"تعداد خروج از صفحه در کارنامه معلم ثبت می‌شود"},{k:"d",t:"تایمر متوقف می‌شود"}] },
+    { id: 4, q: "آیا پس از زدن دکمه «تأیید و رفتن به سؤال بعد» می‌توانیم به سؤال قبلی برگردیم؟", opts: [{k:"a",t:"بله، همیشه می‌توانیم برگردیم"},{k:"b",t:"خیر، امکان بازگشت به سؤال قبل وجود ندارد"},{k:"c",t:"فقط در دقیقه آخر می‌توانیم برگردیم"},{k:"d",t:"بله، با زدن دکمه بازگشت گوشی"}] }
+  ];
+
+  let state = null, selectedChoiceKey = null, timerInterval = null;
+
+  function showView(id) {
+    ['view-loading','view-closed','view-login','view-exam','view-finish'].forEach(v => {
+      document.getElementById(v).classList.toggle('hidden', v !== id);
+    });
+  }
+
+  function applyWatermark(text) {
+    const layer = document.getElementById('watermark-layer');
+    const safeText = text.replace(/[<>&"']/g, '');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160">
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        fill="rgba(30, 41, 59, 0.085)" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold"
+        transform="rotate(-28 120 80)">${safeText}</text>
+    </svg>`;
+    layer.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+    layer.style.display = 'block';
+  }
+
+  function saveState() { localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(state)); }
+
+  function encodeBackup(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return 'EX5-' + btoa(bin);
+  }
+
+  function buildPayload() {
+    let ansStr = '';
+    for (let id = 1; id <= 28; id++) ansStr += state.answers[id] || '-';
+    const elapsedSec = Math.max(1, Math.round(((state.finishTime || Date.now()) - state.startTime) / 1000));
+    return { n: '[تست] ' + state.name, i: 'TEST-' + state.name, a: ansStr, s: state.switches, d: elapsedSec };
+  }
+
+  async function checkStatus() {
+    const saved = localStorage.getItem(EXAM_STORAGE_KEY);
+    if (saved) {
+      try {
+        state = JSON.parse(saved);
+        if (state.submitted) {
+          showView('view-finish');
+          document.getElementById('finish-status').innerHTML = '<div class="box-ok"><strong>آزمون آزمایشی شما با موفقیت ثبت شد!</strong><br>شما آماده امتحان اصلی فردا هستید.</div>';
+          return;
+        }
+        if (state.finished) { showView('view-finish'); submitToServer(); return; }
+        if (state.started) { resumeExam(); return; }
+      } catch (e) {}
+    }
+
+    showView('view-loading');
+    try {
+      const res = await fetch(WEB_APP_URL + '?action=status&t=' + Date.now());
+      const data = await res.json();
+      if (data && data.open) { showView('view-login'); }
+      else {
+        document.getElementById('closed-msg').textContent = 'آزمون آزمایشی در حال حاضر توسط معلم بسته است.';
+        showView('view-closed');
+      }
+    } catch (err) {
+      document.getElementById('closed-msg').textContent = 'ارتباط با سرور برقرار نشد. اینترنت را چک کنید و دوباره بزنید.';
+      showView('view-closed');
+    }
+  }
+
+  function startExam() {
+    const name = document.getElementById('inp-name').value.trim().replace(/\s+/g, ' ');
+    if (name.length < 3 || !name.includes(' ')) {
+      alert('لطفاً نام و نام خانوادگی کامل خود را وارد کنید.'); return;
+    }
+    const now = Date.now();
+    state = { name, index: 0, answers: {}, switches: 0, startTime: now, endTime: now + 3 * 60 * 1000, started: true, finished: false, submitted: false };
+    saveState(); resumeExam();
+  }
+
+  function resumeExam() {
+    showView('view-exam');
+    document.getElementById('header-student').textContent = 'دانش‌آموز: ' + state.name;
+    applyWatermark(state.name);
+    history.pushState(null, '', location.href);
+    window.onpopstate = () => history.pushState(null, '', location.href);
+    updateWarnStrip(); renderQuestion(); startTimer();
+  }
+
+  function renderQuestion() {
+    if (state.index >= QUESTIONS.length) { finishExam(); return; }
+    selectedChoiceKey = null;
+    const qObj = QUESTIONS[state.index];
+    document.getElementById('q-counter').textContent = 'سؤال ' + (state.index + 1) + ' از ' + QUESTIONS.length;
+    document.getElementById('q-text').textContent = qObj.q;
+
+    const optsBox = document.getElementById('opts-box');
+    optsBox.innerHTML = '';
+    qObj.opts.forEach(o => {
+      const div = document.createElement('div');
+      div.className = 'opt';
+      div.innerHTML = '<span class="opt-dot"></span><span>' + o.t + '</span>';
+      div.onclick = () => {
+        document.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected'); selectedChoiceKey = o.k;
+        document.getElementById('btn-next').disabled = false;
+      };
+      optsBox.appendChild(div);
+    });
+    const btn = document.getElementById('btn-next');
+    btn.disabled = true;
+    btn.textContent = (state.index === QUESTIONS.length - 1) ? 'ثبت نهایی آزمون آزمایشی' : 'تأیید و رفتن به سؤال بعد';
+  }
+
+  function nextQuestion() {
+    if (!selectedChoiceKey) return;
+    state.answers[QUESTIONS[state.index].id] = selectedChoiceKey;
+    state.index++; saveState(); renderQuestion();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    function tick() {
+      const left = Math.max(0, Math.floor((state.endTime - Date.now()) / 1000));
+      document.getElementById('timer').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+      if (left <= 0) { clearInterval(timerInterval); finishExam(); }
+    }
+    tick(); timerInterval = setInterval(tick, 1000);
+  }
+
+  function finishExam() {
+    clearInterval(timerInterval); state.finished = true; state.finishTime = Date.now();
+    saveState(); showView('view-finish'); submitToServer();
+  }
+
+  async function submitToServer() {
+    const statusBox = document.getElementById('finish-status');
+    const backupWrap = document.getElementById('backup-wrap');
+    const payload = buildPayload();
+    document.getElementById('backup-code').value = encodeBackup(payload);
+    statusBox.innerHTML = 'در حال ارسال به سرور معلم...';
+    backupWrap.classList.add('hidden');
+
+    try {
+      const res = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (data && data.ok) {
+        state.submitted = true; saveState();
+        statusBox.innerHTML = '<div class="box-ok"><strong>آفرین! آزمون آزمایشی با موفقیت ثبت شد.</strong><br>گوشی و اینترنت شما برای امتحان اصلی فردا کاملاً آماده است.</div>';
+      } else {
+        statusBox.innerHTML = '<div class="box-err">' + (data.error || 'خطا در ثبت') + '</div>';
+        backupWrap.classList.remove('hidden');
+      }
+    } catch (err) {
+      statusBox.innerHTML = '<div class="box-err">خطا در ارتباط با سرور. کد زیر را کپی کنید:</div>';
+      backupWrap.classList.remove('hidden');
+    }
+  }
+
+  function copyBackup() {
+    const area = document.getElementById('backup-code');
+    area.select(); navigator.clipboard.writeText(area.value);
+    alert('کد کپی شد.');
+  }
+
+  function updateWarnStrip() {
+    const strip = document.getElementById('warn-strip');
+    if (state && state.switches > 0) {
+      strip.style.display = 'block';
+      strip.textContent = 'توجه: ' + state.switches + ' بار خروج از صفحه ثبت شد (در امتحان اصلی این موضوع در کارنامه ثبت می‌شود).';
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state && state.started && !state.finished) { state.switches++; saveState(); updateWarnStrip(); }
+  });
+
+  checkStatus();
+</script>
+</body>
+</html>
