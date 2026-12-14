@@ -187,23 +187,9 @@
       cursor: not-allowed;
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
     .btn-warn {
       background: var(--warn);
       color: #fff;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      padding: 10px;
-      font-size: 0.84rem;
-      margin-top: 10px;
     }
 
     .alert {
@@ -294,13 +280,14 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 99px;
       background: #e0f2fe;
       color: #0369a1;
@@ -397,6 +384,13 @@
       transform: translate(-50%, -50%);
     }
 
+    .mandatory-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
     .emergency-box {
       margin-top: 14px;
       padding: 14px;
@@ -468,24 +462,6 @@
 
     .toast.show { display: block; }
 
-    .inline-confirm {
-      background: var(--warn-light);
-      border: 1px solid #fcd34d;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 0.84rem;
-      display: none;
-    }
-
-    .inline-confirm.show { display: block; }
-
-    .inline-confirm-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
     .screen { display: none; }
     .screen.active { display: block; }
 
@@ -519,8 +495,9 @@
         <div class="rules-list">
           <strong>قوانین مهم پیش از شروع:</strong>
           <ul>
-            <li>سؤالات به‌صورت <strong>تک‌سؤالی</strong> نمایش داده می‌شوند و <strong>امکان بازگشت به سؤال قبلی وجود ندارد</strong>.</li>
-            <li>ترتیب سؤالات و گزینه‌ها برای هر دانش‌آموز تصادفی است.</li>
+            <li>پاسخ به هر سؤال <strong>الزامی</strong> است و بدون انتخاب گزینه، امکان رفتن به سؤال بعدی وجود ندارد.</li>
+            <li>سؤالات هر بخش پشت سر هم نمایش داده می‌شوند و <strong>امکان بازگشت به سؤال قبلی وجود ندارد</strong>.</li>
+            <li>ترتیب بخش‌ها، سؤالات داخل هر بخش و گزینه‌ها برای هر دانش‌آموز تصادفی است.</li>
             <li>هرگونه خروج از صفحه‌ی آزمون در سیستم ثبت و به آموزگار گزارش می‌شود.</li>
             <li>لطفاً نام و نام خانوادگی خود را دقیق و کامل وارد کنید (هر دانش‌آموز فقط یک‌بار مجاز به شرکت است).</li>
           </ul>
@@ -572,15 +549,7 @@
         <div id="options-container" class="options-list"></div>
 
         <button id="btn-next" class="btn btn-primary" disabled>ثبت پاسخ و سؤال بعدی</button>
-        <button id="btn-skip-trigger" class="btn btn-ghost">پاسخ را نمی‌دانم (رد شدن بدون پاسخ)</button>
-
-        <div id="skip-confirm" class="inline-confirm">
-          <strong>مطمئن هستید؟</strong> با رد شدن، این سؤال بی‌پاسخ ثبت می‌شود و دیگر امکان بازگشت به آن ندارید.
-          <div class="inline-confirm-actions">
-            <button id="btn-skip-yes" class="btn btn-warn" style="padding: 10px;">بله، رد شو</button>
-            <button id="btn-skip-no" class="btn btn-secondary" style="padding: 10px;">انصراف</button>
-          </div>
-        </div>
+        <div class="mandatory-hint">برای رفتن به سؤال بعدی، ابتدا یک گزینه را انتخاب کنید.</div>
       </div>
     </section>
 
@@ -628,13 +597,13 @@
 
       // ================= تنظیمات اصلی سیستم =================
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBan9_R6vZVNf84fcjyN4sWW-qT9pgos5nGfe6q_ouRXrBY2OSMrBRcBYf07krwO3Fow/exec';
-      const STORAGE_KEY = 'farsi5_ch2_v1';
+      const STORAGE_KEY = 'farsi5_ch2_v2';
       const EMERGENCY_CODE = '5820';
       const DEFAULT_DURATION_MIN = 35;
 
-      // ================= بانک ۳۲ سؤال نهایی (۲۰ نمره) =================
+      // ================= بانک ۳۲ سؤال نهایی در ۷ بخش یکپارچه (۲۰ نمره) =================
       const QUESTIONS = [
-        // الف) درست و نادرست (۴ سؤال × ۰.۵ = ۲ نمره)
+        // بخش ۱: درست و نادرست (۴ سؤال × ۰.۵ = ۲ نمره)
         {
           id: 'q1', cat: 'درست و نادرست', score: 0.5, shuffle: false,
           text: 'محمد بن زکریای رازی پس از درگذشت پدرش در کارگاه زرگری کار می‌کرد و در کنار آن در کلاس درس استادان حاضر می‌شد.',
@@ -668,7 +637,7 @@
           ]
         },
 
-        // ب) واژگان (۶ سؤال × ۰.۵ = ۳ نمره)
+        // بخش ۲: واژگان (۶ سؤال × ۰.۵ = ۳ نمره)
         {
           id: 'q5', cat: 'واژگان', score: 0.5, shuffle: true,
           text: 'معنای دو واژه‌ی «کاهلی» و «موذی» به ترتیب کدام است؟',
@@ -730,7 +699,7 @@
           ]
         },
 
-        // پ) واژه‌آموزی و ساخت کلمه (۴ سؤال × ۰.۵ = ۲ نمره)
+        // بخش ۳: واژه‌آموزی (۴ سؤال × ۰.۵ = ۲ نمره)
         {
           id: 'q11', cat: 'واژه‌آموزی', score: 0.5, shuffle: true,
           text: 'با توجه به بخش واژه‌آموزی فصل دوم، معنای «زرگر» و «روزگار» به ترتیب کدام است؟',
@@ -772,9 +741,9 @@
           ]
         },
 
-        // ت) دانش زبانی و نگارش (۴ سؤال × ۰.۵ = ۲ نمره)
+        // بخش ۴: دانش زبانی و نگارش (۴ سؤال × ۰.۵ = ۲ نمره)
         {
-          id: 'q15', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          id: 'q15', cat: 'دانش زبانی و نگارش', score: 0.5, shuffle: true,
           text: 'در کدام گزینه، هر دو صدا از نوع «گوش‌دادنی‌ها» (ارادی و همراه با تمرکز) هستند؟',
           options: [
             { id: 'a', text: 'تلاوت قرآن و تدریس معلم' },
@@ -784,7 +753,7 @@
           ]
         },
         {
-          id: 'q16', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          id: 'q16', cat: 'دانش زبانی و نگارش', score: 0.5, shuffle: true,
           text: 'کدام نشانه‌ی ربط جای خالی جمله‌ی زیر را به درستی کامل می‌کند؟',
           quote: '«بازرگان زندگی خوب و آرامی داشت؛ فرزندان ...... در کنار پدر و مادر فضای گرم و پرمهری داشتند.»',
           options: [
@@ -795,7 +764,7 @@
           ]
         },
         {
-          id: 'q17', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          id: 'q17', cat: 'دانش زبانی و نگارش', score: 0.5, shuffle: true,
           text: 'در متن زیر، واژه‌های «او» و «آن‌ها» به ترتیب به چه چیزهایی اشاره دارند؟',
           quote: '«پرنده به کنار جویبار رفت. ناگهان یک ماهی از مقابل پرنده گذشت. پرنده فوراً برجست و <strong>او</strong> را گرفت. ماهی گفت: اگر مرا آزاد کنی، هر روز دو ماهی بزرگ می‌آورم تا <strong>آن‌ها</strong> را بگیری.»',
           options: [
@@ -806,7 +775,7 @@
           ]
         },
         {
-          id: 'q18', cat: 'نگارش', score: 0.5, shuffle: true,
+          id: 'q18', cat: 'دانش زبانی و نگارش', score: 0.5, shuffle: true,
           text: 'برای نوشتن یک «خاطره»ی کامل و جذاب در کتاب نگارش، رعایت کدام مجموعه از جزئیات ضروری است؟',
           options: [
             { id: 'a', text: 'زمان رویداد، ویژگی‌های مکان و مشخصات شخصیت‌ها' },
@@ -816,9 +785,9 @@
           ]
         },
 
-        // ث) املا و نشانه‌گذاری (۶ سؤال × ۰.۵ = ۳ نمره) — با اصلاح q19 و q22
+        // بخش ۵: املا و نشانه‌گذاری (۶ سؤال × ۰.۵ = ۳ نمره)
         {
-          id: 'q19', cat: 'املا', score: 0.5, shuffle: true,
+          id: 'q19', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'کدام جمله از نظر املایی کاملاً «درست» است؟',
           options: [
             { id: 'a', text: 'ای فرزندان، به کسب هنر و فضیلت بکوشید.' },
@@ -828,7 +797,7 @@
           ]
         },
         {
-          id: 'q20', cat: 'املا', score: 0.5, shuffle: true,
+          id: 'q20', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'کدام حروف جای خالی دو واژه‌ی «محافـ...ـت» و «اعـ...ـماد» را به ترتیب درست کامل می‌کنند؟',
           options: [
             { id: 'a', text: 'ظ — ت' },
@@ -838,7 +807,7 @@
           ]
         },
         {
-          id: 'q21', cat: 'املا', score: 0.5, shuffle: true,
+          id: 'q21', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'کدام جمله از نظر املایی کاملاً «درست» (بدون غلط املایی) است؟',
           options: [
             { id: 'a', text: 'بچه‌ها برای گرفتن دانه‌ی گل به قصر امپراتور هجوم آوردند.' },
@@ -848,7 +817,7 @@
           ]
         },
         {
-          id: 'q22', cat: 'املا', score: 0.5, shuffle: true,
+          id: 'q22', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'در کدام جمله «غلط املایی» وجود دارد؟',
           options: [
             { id: 'a', text: 'اگر مالی به دست آورد و در نگهداری آن قفلت ورزد، زود تهیدست می‌شود.' },
@@ -858,7 +827,7 @@
           ]
         },
         {
-          id: 'q23', cat: 'املا', score: 0.5, shuffle: true,
+          id: 'q23', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'کدام گزینه جای خالی دو جمله‌ی زیر را از نظر املایی به ترتیب درست کامل می‌کند؟',
           quote: '۱. درخت چنار گفت عمر من دویست سال است و اکنون ...... است.<br>۲. موش چون ...... است، او را از خانه بیرون می‌اندازند.',
           options: [
@@ -869,7 +838,7 @@
           ]
         },
         {
-          id: 'q24', cat: 'نشانه‌گذاری', score: 0.5, shuffle: true,
+          id: 'q24', cat: 'املا و نشانه‌گذاری', score: 0.5, shuffle: true,
           text: 'در مصراع «خرد، دست گیرد به هر دو سرای»، چرا بعد از واژه‌ی «خرد» نشانه‌ی ویرگول (،) گذاشته شده است؟',
           options: [
             { id: 'a', text: 'برای ایجاد مکث کوتاه هنگام خواندن و تأکید بر اهمیت واژه‌ی «خرد»' },
@@ -879,9 +848,9 @@
           ]
         },
 
-        // ج) مفاهیم بیت، تمثیل و ضرب‌المثل (۴ سؤال × ۱ = ۴ نمره)
+        // بخش ۶: مفاهیم بیت، حکایت و ضرب‌المثل (۴ سؤال × ۱ = ۴ نمره)
         {
-          id: 'q25', cat: 'مفهوم شعر', score: 1, shuffle: true,
+          id: 'q25', cat: 'مفاهیم بیت، حکایت و ضرب‌المثل', score: 1, shuffle: true,
           text: 'مفهوم بیت «به دانش گرای و بدو شو بلند / چو خواهی که از بد نیابی گزند» کدام است؟',
           options: [
             { id: 'a', text: 'با روی آوردن به دانش به مقام و ارزش والا می‌رسی و از آسیب‌ها در امان می‌مانی' },
@@ -891,7 +860,7 @@
           ]
         },
         {
-          id: 'q26', cat: 'مفهوم شعر', score: 1, shuffle: true,
+          id: 'q26', cat: 'مفاهیم بیت، حکایت و ضرب‌المثل', score: 1, shuffle: true,
           text: 'مقصود درخت چنار از بیت «فردا که بر من و تو وزد باد مهرگان / آنگه شود پدید که نامرد و مرد کیست» چیست؟',
           options: [
             { id: 'a', text: 'در زمان سختی‌ها و فرارسیدن پاییز معلوم می‌شود چه کسی ریشه‌دار و پایدار است و چه کسی ضعیف' },
@@ -901,7 +870,7 @@
           ]
         },
         {
-          id: 'q27', cat: 'ضرب‌المثل و قصه', score: 1, shuffle: true,
+          id: 'q27', cat: 'مفاهیم بیت، حکایت و ضرب‌المثل', score: 1, shuffle: true,
           text: 'در قصه‌ی «کرم شب‌تاب»، عبارت «امتحان کردن شمشیر بر سنگ» (کار بیهوده انجام دادن) شبیه کدام ضرب‌المثل است؟',
           options: [
             { id: 'a', text: 'آب در هاون کوبیدن' },
@@ -911,7 +880,7 @@
           ]
         },
         {
-          id: 'q28', cat: 'حکایت و ضرب‌المثل', score: 1, shuffle: true,
+          id: 'q28', cat: 'مفاهیم بیت، حکایت و ضرب‌المثل', score: 1, shuffle: true,
           text: 'پیام حکایت «زیرکی» (پیدا شدن دزد طلاها به دست حاکم) با کدام ضرب‌المثل ارتباط بیشتری دارد؟',
           options: [
             { id: 'a', text: 'بار کج به منزل نمی‌رسد' },
@@ -921,7 +890,7 @@
           ]
         },
 
-        // چ) درک مطلب تحلیلی و استنباطی (۴ سؤال × ۱ = ۴ نمره)
+        // بخش ۷: درک مطلب (۴ سؤال × ۱ = ۴ نمره)
         {
           id: 'q29', cat: 'درک مطلب', score: 1, shuffle: true,
           text: 'رازی چگونه تشخیص داد کدام نقطه‌ی شهر برای ساخت بیمارستان مناسب‌تر است؟',
@@ -994,10 +963,6 @@
         qText: document.getElementById('q-text'),
         optionsContainer: document.getElementById('options-container'),
         btnNext: document.getElementById('btn-next'),
-        btnSkipTrigger: document.getElementById('btn-skip-trigger'),
-        skipConfirm: document.getElementById('skip-confirm'),
-        btnSkipYes: document.getElementById('btn-skip-yes'),
-        btnSkipNo: document.getElementById('btn-skip-no'),
         resultStudentName: document.getElementById('result-student-name'),
         submitStatusBox: document.getElementById('submit-status-box'),
         scorePanel: document.getElementById('score-panel'),
@@ -1037,6 +1002,23 @@
           copy[j] = tmp;
         }
         return copy;
+      }
+
+      // تصادفی‌سازی دولایه: جابه‌جایی ترتیب بخش‌ها + جابه‌جایی درونی سؤالات هر بخش
+      function buildSectionedOrder() {
+        const groups = {};
+        QUESTIONS.forEach(q => {
+          if (!groups[q.cat]) groups[q.cat] = [];
+          groups[q.cat].push(q.id);
+        });
+
+        const shuffledCategories = shuffleArray(Object.keys(groups));
+        const finalOrder = [];
+        shuffledCategories.forEach(cat => {
+          const shuffledIds = shuffleArray(groups[cat]);
+          shuffledIds.forEach(id => finalOrder.push(id));
+        });
+        return finalOrder;
       }
 
       function showScreen(name) {
@@ -1142,14 +1124,12 @@
               showLoginAlert(data.message || 'آزمون در حال حاضر بسته است.', 'warn');
             }
           }
-        } catch (e) {
-          // در صورت خطا، هنگام کلیک روی شروع آزمون بررسی مجدد و حالت اضطراری فعال می‌شود
-        }
+        } catch (e) {}
       }
 
       // ================= شروع آزمون =================
       function initNewExam(name, durationMin, mode) {
-        const order = shuffleArray(QUESTIONS.map(q => q.id));
+        const order = buildSectionedOrder();
         const optionOrders = {};
         QUESTIONS.forEach(q => {
           optionOrders[q.id] = q.shuffle
@@ -1201,10 +1181,20 @@
         const q = Q_MAP[qId];
         selectedOptionId = null;
 
+        // محاسبه شماره سؤال در بخش جاری
+        let secTotal = 0;
+        let secPos = 0;
+        for (let i = 0; i < state.order.length; i++) {
+          if (Q_MAP[state.order[i]].cat === q.cat) {
+            secTotal++;
+            if (i <= state.currentIndex) secPos++;
+          }
+        }
+
         el.barProgress.textContent = toFa(state.currentIndex + 1) + ' از ' + toFa(total);
         el.progressFill.style.width = (((state.currentIndex) / total) * 100) + '%';
 
-        el.qCategory.textContent = q.cat;
+        el.qCategory.textContent = 'بخش ' + q.cat + ' (' + toFa(secPos) + ' از ' + toFa(secTotal) + ')';
         el.qScore.textContent = toFa(String(q.score).replace('.', '/')) + ' نمره';
 
         el.qText.innerHTML = q.text + (q.quote ? '<span class="q-quote">' + q.quote + '</span>' : '');
@@ -1236,7 +1226,6 @@
             allBtns.forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             el.btnNext.disabled = false;
-            el.skipConfirm.classList.remove('show');
           });
 
           el.optionsContainer.appendChild(btn);
@@ -1245,17 +1234,13 @@
         const isLast = state.currentIndex === total - 1;
         el.btnNext.textContent = isLast ? 'پایان و ثبت نهایی آزمون' : 'ثبت پاسخ و سؤال بعدی';
         el.btnNext.disabled = true;
-        el.skipConfirm.classList.remove('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function advanceQuestion(chosenId) {
+        if (!chosenId) return;
         const qId = state.order[state.currentIndex];
-        if (chosenId) {
-          state.answers[qId] = chosenId;
-        } else {
-          delete state.answers[qId];
-        }
+        state.answers[qId] = chosenId;
         state.currentIndex += 1;
         saveState();
 
@@ -1486,18 +1471,6 @@
       el.btnNext.addEventListener('click', function () {
         if (!selectedOptionId) return;
         advanceQuestion(selectedOptionId);
-      });
-
-      el.btnSkipTrigger.addEventListener('click', function () {
-        el.skipConfirm.classList.add('show');
-      });
-
-      el.btnSkipNo.addEventListener('click', function () {
-        el.skipConfirm.classList.remove('show');
-      });
-
-      el.btnSkipYes.addEventListener('click', function () {
-        advanceQuestion(null);
       });
 
       el.btnRetrySubmit.addEventListener('click', function () {
