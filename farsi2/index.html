@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آزمون آنلاین فارسی پنجم — فصل دوم (دانایی و هوشیاری)</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --ok: #15803d;
+      --ok-light: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.85;
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: inherit;
+    }
+
+    #watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-repeat: repeat;
+      display: none;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+      padding: 20px 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .header-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .header-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      opacity: 0.94;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    .rules-list {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .rules-list ul {
+      margin: 6px 0 0;
+      padding-right: 18px;
+    }
+
+    .rules-list li {
+      margin-bottom: 4px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s, background 0.2s, opacity 0.2s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      padding: 10px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      margin: 12px 0;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert-danger { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+    .alert-warn { background: var(--warn-light); color: #92400e; border: 1px solid #fde68a; }
+    .alert-ok { background: var(--ok-light); color: #166534; border: 1px solid #bbf7d0; }
+
+    /* Exam Top Bar */
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(241, 245, 249, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .topbar-inner {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 44%;
+    }
+
+    .progress-chip {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .timer-chip {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-chip.warn { background: var(--warn-light); color: var(--warn); }
+    .timer-chip.danger { background: var(--danger-light); color: var(--danger); }
+
+    .progress-track {
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question UI */
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .score-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--text);
+      line-height: 2;
+    }
+
+    .q-quote {
+      display: block;
+      background: #f8fafc;
+      border-right: 4px solid var(--primary);
+      padding: 10px 12px;
+      margin: 10px 0 4px;
+      border-radius: 8px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      line-height: 1.8;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+    }
+
+    .option-radio {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      margin-top: 4px;
+      position: relative;
+      background: #fff;
+    }
+
+    .option-btn.selected .option-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-btn.selected .option-radio::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .emergency-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--warn-light);
+      border: 1px solid #fcd34d;
+      border-radius: 11px;
+      display: none;
+    }
+
+    .emergency-box.show { display: block; }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      resize: none;
+      margin: 8px 0 10px;
+    }
+
+    .score-panel {
+      background: var(--primary-light);
+      border: 2px solid #5eead4;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      z-index: 10000;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show { display: block; }
+
+    .inline-confirm {
+      background: var(--warn-light);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      display: none;
+    }
+
+    .inline-confirm.show { display: block; }
+
+    .inline-confirm-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="watermark"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <!-- صفحه ۱: ورود به آزمون -->
+    <section id="screen-login" class="screen active">
+      <div class="header-banner">
+        <h1>آزمون جامع فارسی و نگارش پایه پنجم</h1>
+        <p>فصل دوم: دانایی و هوشیاری — دبستان پسرانه امام علی (ع) | آموزگار: سلطانی</p>
+      </div>
+
+      <div class="card">
+        <div class="info-grid">
+          <div class="info-box">تعداد سؤالات<strong>۳۲ سؤال</strong></div>
+          <div class="info-box">مدت آزمون<strong id="info-duration">۳۵ دقیقه</strong></div>
+          <div class="info-box">بارم کل<strong>۲۰ نمره</strong></div>
+        </div>
+
+        <div class="rules-list">
+          <strong>قوانین مهم پیش از شروع:</strong>
+          <ul>
+            <li>سؤالات به‌صورت <strong>تک‌سؤالی</strong> نمایش داده می‌شوند و <strong>امکان بازگشت به سؤال قبلی وجود ندارد</strong>.</li>
+            <li>ترتیب سؤالات و گزینه‌ها برای هر دانش‌آموز تصادفی است.</li>
+            <li>هرگونه خروج از صفحه‌ی آزمون در سیستم ثبت و به آموزگار گزارش می‌شود.</li>
+            <li>لطفاً نام و نام خانوادگی خود را دقیق و کامل وارد کنید (هر دانش‌آموز فقط یک‌بار مجاز به شرکت است).</li>
+          </ul>
+        </div>
+
+        <label class="field-label" for="student-name">نام و نام خانوادگی دانش‌آموز:</label>
+        <input id="student-name" class="text-input" type="text" placeholder="مثلاً: علی محمدی" autocomplete="off" />
+
+        <div id="login-alert" class="alert"></div>
+
+        <button id="btn-start" class="btn btn-primary" style="margin-top: 14px;">بررسی و شروع آزمون</button>
+
+        <!-- بخش اضطراری قطعی اینترنت -->
+        <div id="emergency-box" class="emergency-box">
+          <strong>حالت اضطراری (اختلال اتصال به سرور):</strong>
+          <p style="margin: 6px 0 10px; font-size: 0.83rem;">
+            اگر به دلیل اختلال اینترنت امکان اتصال به سرور وجود ندارد، کد اضطراری اعلام‌شده توسط آموزگار را وارد کنید تا آزمون آغاز شود و در پایان کد پشتیبان دریافت نمایید:
+          </p>
+          <input id="emergency-code" class="text-input" type="tel" placeholder="کد اضطراری را وارد کنید" autocomplete="off" />
+          <button id="btn-emergency-start" class="btn btn-warn" style="margin-top: 10px;">ورود با کد اضطراری</button>
+        </div>
+      </div>
+
+      <div class="footer-note">پایش هوشمند آزمون آنلاین — بدون نیاز به فیلترشکن</div>
+    </section>
+
+    <!-- صفحه ۲: محیط آزمون -->
+    <section id="screen-exam" class="screen">
+      <div class="exam-topbar">
+        <div class="topbar-inner">
+          <div id="bar-name" class="student-chip"></div>
+          <div id="bar-progress" class="progress-chip">۱ از ۳۲</div>
+          <div id="bar-timer" class="timer-chip">35:00</div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="resume-banner" class="alert alert-ok">آزمون قبلی شما با موفقیت بازیابی شد. می‌توانید ادامه دهید.</div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span id="q-category" class="badge"></span>
+          <span id="q-score" class="badge score-badge"></span>
+        </div>
+
+        <div id="q-text" class="q-text"></div>
+        <div id="options-container" class="options-list"></div>
+
+        <button id="btn-next" class="btn btn-primary" disabled>ثبت پاسخ و سؤال بعدی</button>
+        <button id="btn-skip-trigger" class="btn btn-ghost">پاسخ را نمی‌دانم (رد شدن بدون پاسخ)</button>
+
+        <div id="skip-confirm" class="inline-confirm">
+          <strong>مطمئن هستید؟</strong> با رد شدن، این سؤال بی‌پاسخ ثبت می‌شود و دیگر امکان بازگشت به آن ندارید.
+          <div class="inline-confirm-actions">
+            <button id="btn-skip-yes" class="btn btn-warn" style="padding: 10px;">بله، رد شو</button>
+            <button id="btn-skip-no" class="btn btn-secondary" style="padding: 10px;">انصراف</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه ۳: پایان و ثبت نتیجه -->
+    <section id="screen-result" class="screen">
+      <div class="header-banner">
+        <h1>پایان آزمون فارسی پنجم</h1>
+        <p id="result-student-name"></p>
+      </div>
+
+      <div class="card">
+        <div id="submit-status-box" class="alert show alert-warn">در حال ارسال و ثبت پاسخ‌نامه در سرور... لطفاً صفحه را نبندید.</div>
+
+        <div id="score-panel" class="score-panel" style="display: none;">
+          <div style="font-size: 0.9rem; color: var(--muted);">نمره شما از ۲۰:</div>
+          <div id="score-value" class="score-big">—</div>
+          <div class="stat-row">
+            <span id="stat-correct"></span>
+            <span id="stat-wrong"></span>
+            <span id="stat-blank"></span>
+          </div>
+        </div>
+
+        <div id="retry-area" style="display: none; margin-top: 12px;">
+          <button id="btn-retry-submit" class="btn btn-primary">تلاش مجدد برای ارسال آنلاین</button>
+        </div>
+
+        <div id="backup-area" style="display: none; margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+          <strong style="color: var(--danger); font-size: 0.9rem;">کد پشتیبان اضطراری (ارسال به آموزگار):</strong>
+          <p style="font-size: 0.82rem; color: var(--muted); margin: 4px 0 8px;">
+            به دلیل اختلال در ارسال خودکار، کد زیر را کپی کرده و در پیام‌رسان برای آموزگار ارسال کنید تا نمره‌ی شما ثبت شود:
+          </p>
+          <textarea id="backup-code-box" class="backup-textarea" readonly></textarea>
+          <button id="btn-copy-backup" class="btn btn-warn">کپی کد پشتیبان</button>
+        </div>
+
+        <div id="summary-meta" class="rules-list" style="margin-top: 16px; display: none;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= تنظیمات اصلی سیستم =================
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBan9_R6vZVNf84fcjyN4sWW-qT9pgos5nGfe6q_ouRXrBY2OSMrBRcBYf07krwO3Fow/exec';
+      const STORAGE_KEY = 'farsi5_ch2_v1';
+      const EMERGENCY_CODE = '5820';
+      const DEFAULT_DURATION_MIN = 35;
+
+      // ================= بانک ۳۲ سؤال نهایی (۲۰ نمره) =================
+      const QUESTIONS = [
+        // الف) درست و نادرست (۴ سؤال × ۰.۵ = ۲ نمره)
+        {
+          id: 'q1', cat: 'درست و نادرست', score: 0.5, shuffle: false,
+          text: 'محمد بن زکریای رازی پس از درگذشت پدرش در کارگاه زرگری کار می‌کرد و در کنار آن در کلاس درس استادان حاضر می‌شد.',
+          options: [
+            { id: 'a', text: 'درست' },
+            { id: 'b', text: 'نادرست' }
+          ]
+        },
+        {
+          id: 'q2', cat: 'درست و نادرست', score: 0.5, shuffle: false,
+          text: 'به نظر بازرگان، کسی که مال دنیا را فقط برای خودش جمع کند، به جایگاه بزرگی دست می‌یابد.',
+          options: [
+            { id: 'a', text: 'درست' },
+            { id: 'b', text: 'نادرست' }
+          ]
+        },
+        {
+          id: 'q3', cat: 'درست و نادرست', score: 0.5, shuffle: false,
+          text: 'وزیدن باد مهرگان باعث نابودی همه‌ی درختان چنار و بوته‌های کدو می‌شود.',
+          options: [
+            { id: 'a', text: 'درست' },
+            { id: 'b', text: 'نادرست' }
+          ]
+        },
+        {
+          id: 'q4', cat: 'درست و نادرست', score: 0.5, shuffle: false,
+          text: 'شنیدن به صورت ناخواسته انجام می‌شود، اما گوش دادن با آگاهی، خواست خود و تمرکز همراه است.',
+          options: [
+            { id: 'a', text: 'درست' },
+            { id: 'b', text: 'نادرست' }
+          ]
+        },
+
+        // ب) واژگان (۶ سؤال × ۰.۵ = ۳ نمره)
+        {
+          id: 'q5', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'معنای دو واژه‌ی «کاهلی» و «موذی» به ترتیب کدام است؟',
+          options: [
+            { id: 'a', text: 'تنبلی و سستی — آزاردهنده و مزاحم' },
+            { id: 'b', text: 'هوشیاری — کم‌رو و ساکت' },
+            { id: 'c', text: 'پافشاری — خسته و ناتوان' },
+            { id: 'd', text: 'شتاب‌زدگی — دلسوز و مهربان' }
+          ]
+        },
+        {
+          id: 'q6', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'در جمله‌ی «حاکم به نرمی و درشتی زر را بستد»، واژه‌ی «بستد» به چه معناست؟',
+          options: [
+            { id: 'a', text: 'گرفت' },
+            { id: 'b', text: 'پنهان کرد' },
+            { id: 'c', text: 'بخشید' },
+            { id: 'd', text: 'شمرد' }
+          ]
+        },
+        {
+          id: 'q7', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'کدام گزینه معنای دقیق واژه‌ی «جارچیان» است؟',
+          options: [
+            { id: 'a', text: 'کسانی که در روزگار گذشته خبرهای مهم را با صدای بلند به اطلاع مردم می‌رساندند' },
+            { id: 'b', text: 'پزشکان و دانشمندانی که داروهای گیاهی می‌ساختند' },
+            { id: 'c', text: 'نگهبانانی که از باغ قصر امپراتور مراقبت می‌کردند' },
+            { id: 'd', text: 'بازرگانانی که میان شهرهای مختلف سفر می‌کردند' }
+          ]
+        },
+        {
+          id: 'q8', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'در بیت «توانا بود هر که دانا بود / ز دانش دل پیر برنا بود»، متضاد واژه‌ی «برنا» کدام است؟',
+          options: [
+            { id: 'a', text: 'پیر' },
+            { id: 'b', text: 'جوان' },
+            { id: 'c', text: 'دانا' },
+            { id: 'd', text: 'شاداب' }
+          ]
+        },
+        {
+          id: 'q9', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'مترادف (هم‌معنی) دو واژه‌ی «تحسین» و «فروغ» به ترتیب کدام است؟',
+          options: [
+            { id: 'a', text: 'آفرین گفتن — روشنایی و نور' },
+            { id: 'b', text: 'سرزنش کردن — تاریکی و سایه' },
+            { id: 'c', text: 'پرس‌وجو کردن — باد پاییزی' },
+            { id: 'd', text: 'نگهداری کردن — دانایی و خرد' }
+          ]
+        },
+        {
+          id: 'q10', cat: 'واژگان', score: 0.5, shuffle: true,
+          text: 'دو واژه‌ی «خصلت» و «غفلت ورزیدن» به ترتیب به چه معناست؟',
+          options: [
+            { id: 'a', text: 'خو و ویژگی — توجه نکردن و بی‌اعتنایی کردن' },
+            { id: 'b', text: 'سرمایه و ثروت — پافشاری کردن در کار' },
+            { id: 'c', text: 'پیری و کهنسالی — با دقت گوش دادن' },
+            { id: 'd', text: 'تندرستی و آرامش — ذخیره کردن و اندوختن' }
+          ]
+        },
+
+        // پ) واژه‌آموزی و ساخت کلمه (۴ سؤال × ۰.۵ = ۲ نمره)
+        {
+          id: 'q11', cat: 'واژه‌آموزی', score: 0.5, shuffle: true,
+          text: 'با توجه به بخش واژه‌آموزی فصل دوم، معنای «زرگر» و «روزگار» به ترتیب کدام است؟',
+          options: [
+            { id: 'a', text: 'کسی که با طلا زیورآلات می‌سازد — دوره‌ای از زمان' },
+            { id: 'b', text: 'کسی که کوچه و خیابان را تمیز می‌کند — روشنایی روز' },
+            { id: 'c', text: 'کسی که آموزش می‌دهد — نام یک فصل از سال' },
+            { id: 'd', text: 'کسی که کشاورزی می‌کند — سپیده‌دم و بامداد' }
+          ]
+        },
+        {
+          id: 'q12', cat: 'واژه‌آموزی', score: 0.5, shuffle: true,
+          text: 'کدام گزینه درباره‌ی ساختار و معنای واژه‌ی «ناربن» درست است؟',
+          options: [
+            { id: 'a', text: 'از «نار + بن» ساخته شده و به معنای ریشه یا بوته و درخت انار است' },
+            { id: 'b', text: 'از «نا + ربن» ساخته شده و به معنای میوه‌ی نارس است' },
+            { id: 'c', text: 'از «نار + بن» ساخته شده و به معنای آتش زیر خاکستر است' },
+            { id: 'd', text: 'از «نار + بن» ساخته شده و به معنای ریشه‌ی درخت سرو است' }
+          ]
+        },
+        {
+          id: 'q13', cat: 'واژه‌آموزی', score: 0.5, shuffle: true,
+          text: 'با کنار هم قرار دادن کلمات «کار، شگفت، گاه، زده، حال، خوش»، کدام گروه از واژه‌های مرکب درست ساخته می‌شود؟',
+          options: [
+            { id: 'a', text: 'کارگاه، شگفت‌زده، خوش‌حال' },
+            { id: 'b', text: 'کارحال، شگفت‌گاه، خوش‌زده' },
+            { id: 'c', text: 'گاه‌کار، حال‌زده، خوش‌شگفت' },
+            { id: 'd', text: 'کارزده، گاه‌حال، شگفت‌خوش' }
+          ]
+        },
+        {
+          id: 'q14', cat: 'واژه‌آموزی', score: 0.5, shuffle: true,
+          text: 'در کدام گزینه، هر دو واژه از نظر ساختار (واژه + گر) با کلمه‌ی «کفشگر» هم‌ساخت هستند؟',
+          options: [
+            { id: 'a', text: 'رفتگر، کارگر' },
+            { id: 'b', text: 'پروردگار، آموزگار' },
+            { id: 'c', text: 'خاربن، گلبن' },
+            { id: 'd', text: 'روزگار، یادگار' }
+          ]
+        },
+
+        // ت) دانش زبانی و نگارش (۴ سؤال × ۰.۵ = ۲ نمره)
+        {
+          id: 'q15', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          text: 'در کدام گزینه، هر دو صدا از نوع «گوش‌دادنی‌ها» (ارادی و همراه با تمرکز) هستند؟',
+          options: [
+            { id: 'a', text: 'تلاوت قرآن و تدریس معلم' },
+            { id: 'b', text: 'بوق ماشین و تیک‌تیک ساعت' },
+            { id: 'c', text: 'تیک‌تیک ساعت و قصه‌های مادربزرگ' },
+            { id: 'd', text: 'بوق ماشین و تدریس معلم' }
+          ]
+        },
+        {
+          id: 'q16', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          text: 'کدام نشانه‌ی ربط جای خالی جمله‌ی زیر را به درستی کامل می‌کند؟',
+          quote: '«بازرگان زندگی خوب و آرامی داشت؛ فرزندان ...... در کنار پدر و مادر فضای گرم و پرمهری داشتند.»',
+          options: [
+            { id: 'a', text: 'هم' },
+            { id: 'b', text: 'اما' },
+            { id: 'c', text: 'ولی' },
+            { id: 'd', text: 'چون' }
+          ]
+        },
+        {
+          id: 'q17', cat: 'دانش زبانی', score: 0.5, shuffle: true,
+          text: 'در متن زیر، واژه‌های «او» و «آن‌ها» به ترتیب به چه چیزهایی اشاره دارند؟',
+          quote: '«پرنده به کنار جویبار رفت. ناگهان یک ماهی از مقابل پرنده گذشت. پرنده فوراً برجست و <strong>او</strong> را گرفت. ماهی گفت: اگر مرا آزاد کنی، هر روز دو ماهی بزرگ می‌آورم تا <strong>آن‌ها</strong> را بگیری.»',
+          options: [
+            { id: 'a', text: 'ماهی — دو ماهی بزرگ' },
+            { id: 'b', text: 'پرنده — جویبار و ماهی' },
+            { id: 'c', text: 'ماهی — پرنده و ماهی' },
+            { id: 'd', text: 'دو ماهی بزرگ — پرنده' }
+          ]
+        },
+        {
+          id: 'q18', cat: 'نگارش', score: 0.5, shuffle: true,
+          text: 'برای نوشتن یک «خاطره»ی کامل و جذاب در کتاب نگارش، رعایت کدام مجموعه از جزئیات ضروری است؟',
+          options: [
+            { id: 'a', text: 'زمان رویداد، ویژگی‌های مکان و مشخصات شخصیت‌ها' },
+            { id: 'b', text: 'فقط نوشتن نام کتاب، تعداد صفحات و نام ناشر' },
+            { id: 'c', text: 'آوردن ضرب‌المثل‌های قدیمی بدون ذکر زمان و مکان' },
+            { id: 'd', text: 'نوشتن شعر به جای نثر و حذف نام شخصیت‌ها' }
+          ]
+        },
+
+        // ث) املا و نشانه‌گذاری (۶ سؤال × ۰.۵ = ۳ نمره) — با اصلاح q19 و q22
+        {
+          id: 'q19', cat: 'املا', score: 0.5, shuffle: true,
+          text: 'کدام جمله از نظر املایی کاملاً «درست» است؟',
+          options: [
+            { id: 'a', text: 'ای فرزندان، به کسب هنر و فضیلت بکوشید.' },
+            { id: 'b', text: 'بزرگان شهر پس از گفت‌وگو تسمیم گرفتند نظر طبیب را بپرسند.' },
+            { id: 'c', text: 'پینگ هر روز با دقت از گلدان خود موازبت می‌کرد.' },
+            { id: 'd', text: 'بازرگان از حوادس روزگار بسیار چیزها آموخته بود.' }
+          ]
+        },
+        {
+          id: 'q20', cat: 'املا', score: 0.5, shuffle: true,
+          text: 'کدام حروف جای خالی دو واژه‌ی «محافـ...ـت» و «اعـ...ـماد» را به ترتیب درست کامل می‌کنند؟',
+          options: [
+            { id: 'a', text: 'ظ — ت' },
+            { id: 'b', text: 'ذ — ط' },
+            { id: 'c', text: 'ض — ت' },
+            { id: 'd', text: 'ز — ط' }
+          ]
+        },
+        {
+          id: 'q21', cat: 'املا', score: 0.5, shuffle: true,
+          text: 'کدام جمله از نظر املایی کاملاً «درست» (بدون غلط املایی) است؟',
+          options: [
+            { id: 'a', text: 'بچه‌ها برای گرفتن دانه‌ی گل به قصر امپراتور هجوم آوردند.' },
+            { id: 'b', text: 'بعضی از گوشت‌ها فاصد و بدبو شده بودند.' },
+            { id: 'c', text: 'محمد بن زکریای رازی شوغ زیادی به خواندن کتاب داشت.' },
+            { id: 'd', text: 'هر که در این خسلَت کاهلی بورزد، به مقصد نمی‌رسد.' }
+          ]
+        },
+        {
+          id: 'q22', cat: 'املا', score: 0.5, shuffle: true,
+          text: 'در کدام جمله «غلط املایی» وجود دارد؟',
+          options: [
+            { id: 'a', text: 'اگر مالی به دست آورد و در نگهداری آن قفلت ورزد، زود تهیدست می‌شود.' },
+            { id: 'b', text: 'فروغ آتش را هرچه تلاش کنند کم شود، باز هم شعله‌ور می‌گردد.' },
+            { id: 'c', text: 'امپراتور، پینگ را برای درستکاری و شجاعتش تحسین کرد.' },
+            { id: 'd', text: 'پس از چند روز، طبیب بزرگان شهر را نزد خود فراخواند.' }
+          ]
+        },
+        {
+          id: 'q23', cat: 'املا', score: 0.5, shuffle: true,
+          text: 'کدام گزینه جای خالی دو جمله‌ی زیر را از نظر املایی به ترتیب درست کامل می‌کند؟',
+          quote: '۱. درخت چنار گفت عمر من دویست سال است و اکنون ...... است.<br>۲. موش چون ...... است، او را از خانه بیرون می‌اندازند.',
+          options: [
+            { id: 'a', text: 'زیادتی — موذی' },
+            { id: 'b', text: 'ضیادتی — موذی' },
+            { id: 'c', text: 'زیادتی — موزی' },
+            { id: 'd', text: 'ضیادتی — موظی' }
+          ]
+        },
+        {
+          id: 'q24', cat: 'نشانه‌گذاری', score: 0.5, shuffle: true,
+          text: 'در مصراع «خرد، دست گیرد به هر دو سرای»، چرا بعد از واژه‌ی «خرد» نشانه‌ی ویرگول (،) گذاشته شده است؟',
+          options: [
+            { id: 'a', text: 'برای ایجاد مکث کوتاه هنگام خواندن و تأکید بر اهمیت واژه‌ی «خرد»' },
+            { id: 'b', text: 'چون جمله در همان کلمه به پایان رسیده است' },
+            { id: 'c', text: 'چون واژه‌ی «خرد» در این مصراع به معنای کوچک و ریز است' },
+            { id: 'd', text: 'برای جدا کردن دو کلمه‌ی متضاد از یکدیگر' }
+          ]
+        },
+
+        // ج) مفاهیم بیت، تمثیل و ضرب‌المثل (۴ سؤال × ۱ = ۴ نمره)
+        {
+          id: 'q25', cat: 'مفهوم شعر', score: 1, shuffle: true,
+          text: 'مفهوم بیت «به دانش گرای و بدو شو بلند / چو خواهی که از بد نیابی گزند» کدام است؟',
+          options: [
+            { id: 'a', text: 'با روی آوردن به دانش به مقام و ارزش والا می‌رسی و از آسیب‌ها در امان می‌مانی' },
+            { id: 'b', text: 'دانش باعث می‌شود قد انسان از درخت چنار بلندتر شود' },
+            { id: 'c', text: 'فقط افرادی که ثروت فراوان دارند می‌توانند از آسیب‌ها دور بمانند' },
+            { id: 'd', text: 'انسان‌های کهنسال دیگر نیازی به آموختن علم و دانش ندارند' }
+          ]
+        },
+        {
+          id: 'q26', cat: 'مفهوم شعر', score: 1, shuffle: true,
+          text: 'مقصود درخت چنار از بیت «فردا که بر من و تو وزد باد مهرگان / آنگه شود پدید که نامرد و مرد کیست» چیست؟',
+          options: [
+            { id: 'a', text: 'در زمان سختی‌ها و فرارسیدن پاییز معلوم می‌شود چه کسی ریشه‌دار و پایدار است و چه کسی ضعیف' },
+            { id: 'b', text: 'در فصل بهار همه‌ی گیاهان به یک اندازه رشد می‌کنند و با هم برابرند' },
+            { id: 'c', text: 'بوته‌ی کدو در فصل پاییز بسیار قوی‌تر و بلندتر از درخت چنار می‌شود' },
+            { id: 'd', text: 'درخت چنار از فرارسیدن فصل پاییز و وزیدن باد می‌ترسد' }
+          ]
+        },
+        {
+          id: 'q27', cat: 'ضرب‌المثل و قصه', score: 1, shuffle: true,
+          text: 'در قصه‌ی «کرم شب‌تاب»، عبارت «امتحان کردن شمشیر بر سنگ» (کار بیهوده انجام دادن) شبیه کدام ضرب‌المثل است؟',
+          options: [
+            { id: 'a', text: 'آب در هاون کوبیدن' },
+            { id: 'b', text: 'آش را با جاش بردن' },
+            { id: 'c', text: 'دندان طمع را کندن' },
+            { id: 'd', text: 'شب دراز است و قلندر بیدار' }
+          ]
+        },
+        {
+          id: 'q28', cat: 'حکایت و ضرب‌المثل', score: 1, shuffle: true,
+          text: 'پیام حکایت «زیرکی» (پیدا شدن دزد طلاها به دست حاکم) با کدام ضرب‌المثل ارتباط بیشتری دارد؟',
+          options: [
+            { id: 'a', text: 'بار کج به منزل نمی‌رسد' },
+            { id: 'b', text: 'نابرده رنج گنج میسر نمی‌شود' },
+            { id: 'c', text: 'با یک گل بهار نمی‌شود' },
+            { id: 'd', text: 'کوه به کوه نمی‌رسد، آدم به آدم می‌رسد' }
+          ]
+        },
+
+        // چ) درک مطلب تحلیلی و استنباطی (۴ سؤال × ۱ = ۴ نمره)
+        {
+          id: 'q29', cat: 'درک مطلب', score: 1, shuffle: true,
+          text: 'رازی چگونه تشخیص داد کدام نقطه‌ی شهر برای ساخت بیمارستان مناسب‌تر است؟',
+          options: [
+            { id: 'a', text: 'تکه‌های گوشت تازه را در نقاط مختلف شهر آویزان کرد و جایی را که گوشت در آن سالم ماند، به دلیل هوای پاکیزه‌تر انتخاب نمود' },
+            { id: 'b', text: 'به پیشنهاد بزرگان شهر گوش داد و بیمارستان را کنار بازار و گرمابه ساخت' },
+            { id: 'c', text: 'هر نقطه‌ای را که گوشت در آن سریع‌تر خشک شده و فاسد شده بود انتخاب کرد' },
+            { id: 'd', text: 'زمین نزدیک خانه‌ی خودش را برای رفت‌وآمد راحت‌تر انتخاب کرد' }
+          ]
+        },
+        {
+          id: 'q30', cat: 'درک مطلب', score: 1, shuffle: true,
+          text: 'بازرگان به پسرانش گفت: «اگر از کوه هم اندک‌اندک بردارند، چیزی از آن بر جای نمی‌ماند.» این مثال چه پندی به ما می‌دهد؟',
+          options: [
+            { id: 'a', text: 'اگر از مال و سرمایه‌ی خود خوب نگهداری نکنیم و بی‌حساب خرج کنیم، کم‌کم تمام می‌شود و تهیدست می‌شویم' },
+            { id: 'b', text: 'نباید هیچ‌وقت از ثروت خود به نیازمندان ببخشیم تا مبادا کم شود' },
+            { id: 'c', text: 'کوه‌ها در اثر وزش باد و باران به سرعت از بین می‌روند' },
+            { id: 'd', text: 'انسان باید فقط برای خودش مال جمع کند و به فکر دیگران نباشد' }
+          ]
+        },
+        {
+          id: 'q31', cat: 'درک مطلب', score: 1, shuffle: true,
+          text: 'در داستان «گلدان خالی»، با وجود اینکه حیاط قصر پر از گلدان‌های زیبا و خوش‌بو بود، چرا امپراتور اخم کرده بود و خوشحال نبود؟',
+          options: [
+            { id: 'a', text: 'چون دانه‌هایی که به بچه‌ها داده بود پخته بودند و سبز نمی‌شدند؛ پس فهمید بچه‌ها فریبکاری و دروغگویی کرده‌اند' },
+            { id: 'b', text: 'چون بوی گل‌های حیاط قصر را دوست نداشت و فقط به پرنده‌ها علاقه داشت' },
+            { id: 'c', text: 'چون پینگ دیرتر از بقیه‌ی بچه‌ها به قصر رسیده بود' },
+            { id: 'd', text: 'چون رنگ گلدان‌های بچه‌ها به اندازه‌ی کافی بزرگ و زیبا نبود' }
+          ]
+        },
+        {
+          id: 'q32', cat: 'درک مطلب', score: 1, shuffle: true,
+          text: 'با توجه به داستان «گلدان خالی» که پس از گذشت یک سال دوباره بهار از راه رسید، امپراتور در چه فصلی دانه‌ها را به بچه‌ها داده بود و پینگ به چه دلیل جانشین او شد؟',
+          options: [
+            { id: 'a', text: 'در فصل بهار — به دلیل درستکاری و شجاعت' },
+            { id: 'b', text: 'در فصل پاییز — به دلیل داشتن زیباترین گل قصر' },
+            { id: 'c', text: 'در فصل زمستان — به دلیل داشتن گلدان بزرگ‌تر' },
+            { id: 'd', text: 'در فصل تابستان — به دلیل تشویق دوستانش' }
+          ]
+        }
+      ];
+
+      const Q_MAP = {};
+      QUESTIONS.forEach(q => { Q_MAP[q.id] = q; });
+
+      // ================= وضعیت و المان‌ها =================
+      let serverDurationMin = DEFAULT_DURATION_MIN;
+      let state = null;
+      let timerInterval = null;
+      let selectedOptionId = null;
+
+      const el = {
+        screenLogin: document.getElementById('screen-login'),
+        screenExam: document.getElementById('screen-exam'),
+        screenResult: document.getElementById('screen-result'),
+        infoDuration: document.getElementById('info-duration'),
+        studentName: document.getElementById('student-name'),
+        loginAlert: document.getElementById('login-alert'),
+        btnStart: document.getElementById('btn-start'),
+        emergencyBox: document.getElementById('emergency-box'),
+        emergencyCode: document.getElementById('emergency-code'),
+        btnEmergencyStart: document.getElementById('btn-emergency-start'),
+        barName: document.getElementById('bar-name'),
+        barProgress: document.getElementById('bar-progress'),
+        barTimer: document.getElementById('bar-timer'),
+        progressFill: document.getElementById('progress-fill'),
+        resumeBanner: document.getElementById('resume-banner'),
+        qCategory: document.getElementById('q-category'),
+        qScore: document.getElementById('q-score'),
+        qText: document.getElementById('q-text'),
+        optionsContainer: document.getElementById('options-container'),
+        btnNext: document.getElementById('btn-next'),
+        btnSkipTrigger: document.getElementById('btn-skip-trigger'),
+        skipConfirm: document.getElementById('skip-confirm'),
+        btnSkipYes: document.getElementById('btn-skip-yes'),
+        btnSkipNo: document.getElementById('btn-skip-no'),
+        resultStudentName: document.getElementById('result-student-name'),
+        submitStatusBox: document.getElementById('submit-status-box'),
+        scorePanel: document.getElementById('score-panel'),
+        scoreValue: document.getElementById('score-value'),
+        statCorrect: document.getElementById('stat-correct'),
+        statWrong: document.getElementById('stat-wrong'),
+        statBlank: document.getElementById('stat-blank'),
+        retryArea: document.getElementById('retry-area'),
+        btnRetrySubmit: document.getElementById('btn-retry-submit'),
+        backupArea: document.getElementById('backup-area'),
+        backupCodeBox: document.getElementById('backup-code-box'),
+        btnCopyBackup: document.getElementById('btn-copy-backup'),
+        summaryMeta: document.getElementById('summary-meta'),
+        watermark: document.getElementById('watermark'),
+        toast: document.getElementById('toast')
+      };
+
+      // ================= توابع کمکی =================
+      function toFa(val) {
+        return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      }
+
+      function normalizeName(str) {
+        return String(str || '')
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function showScreen(name) {
+        el.screenLogin.classList.remove('active');
+        el.screenExam.classList.remove('active');
+        el.screenResult.classList.remove('active');
+        if (name === 'login') el.screenLogin.classList.add('active');
+        if (name === 'exam') el.screenExam.classList.add('active');
+        if (name === 'result') el.screenResult.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function showLoginAlert(msg, type) {
+        el.loginAlert.textContent = msg;
+        el.loginAlert.className = 'alert show alert-' + (type || 'danger');
+      }
+
+      function hideLoginAlert() {
+        el.loginAlert.className = 'alert';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3200);
+      }
+
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function applyWatermark(name) {
+        const safe = escapeXml(name);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160">
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+            fill="rgba(15, 23, 42, 0.065)" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold"
+            transform="rotate(-24 120 80)">${safe}</text>
+        </svg>`;
+        el.watermark.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+        el.watermark.style.display = 'block';
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function encodeBackupCode(payloadObj) {
+        const json = JSON.stringify(payloadObj);
+        let binary = '';
+        if (typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(json);
+          for (let i = 0; i < bytes.length; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+        } else {
+          binary = unescape(encodeURIComponent(json));
+        }
+        return 'EX5-' + btoa(binary);
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeoutMs || 15000);
+        try {
+          const res = await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+          clearTimeout(id);
+          return res;
+        } catch (err) {
+          clearTimeout(id);
+          throw err;
+        }
+      }
+
+      // ================= دریافت اولیه تنظیمات از گوگل‌شیت =================
+      async function prefetchStatus() {
+        try {
+          const res = await fetchWithTimeout(SCRIPT_URL + '?action=status&t=' + Date.now(), {}, 10000);
+          const data = await res.json();
+          if (data && data.ok) {
+            if (data.durationMin) {
+              serverDurationMin = Number(data.durationMin) || DEFAULT_DURATION_MIN;
+              el.infoDuration.textContent = toFa(serverDurationMin) + ' دقیقه';
+            }
+            if (data.open === false) {
+              showLoginAlert(data.message || 'آزمون در حال حاضر بسته است.', 'warn');
+            }
+          }
+        } catch (e) {
+          // در صورت خطا، هنگام کلیک روی شروع آزمون بررسی مجدد و حالت اضطراری فعال می‌شود
+        }
+      }
+
+      // ================= شروع آزمون =================
+      function initNewExam(name, durationMin, mode) {
+        const order = shuffleArray(QUESTIONS.map(q => q.id));
+        const optionOrders = {};
+        QUESTIONS.forEach(q => {
+          optionOrders[q.id] = q.shuffle
+            ? shuffleArray(q.options.map(o => o.id))
+            : q.options.map(o => o.id);
+        });
+
+        const now = Date.now();
+        state = {
+          name: name,
+          mode: mode || 'آنلاین',
+          status: 'in_progress',
+          startedAt: now,
+          endTime: now + durationMin * 60 * 1000,
+          durationMin: durationMin,
+          order: order,
+          optionOrders: optionOrders,
+          currentIndex: 0,
+          answers: {},
+          exits: 0,
+          submittedResult: null
+        };
+        saveState();
+        startExamUI(false);
+      }
+
+      function startExamUI(isResumed) {
+        applyWatermark(state.name);
+        el.barName.textContent = state.name;
+        if (isResumed) {
+          el.resumeBanner.classList.add('show');
+          setTimeout(() => el.resumeBanner.classList.remove('show'), 4500);
+        } else {
+          el.resumeBanner.classList.remove('show');
+        }
+        showScreen('exam');
+        renderCurrentQuestion();
+        startTimer();
+      }
+
+      function renderCurrentQuestion() {
+        const total = state.order.length;
+        if (state.currentIndex >= total) {
+          finishExam(false);
+          return;
+        }
+
+        const qId = state.order[state.currentIndex];
+        const q = Q_MAP[qId];
+        selectedOptionId = null;
+
+        el.barProgress.textContent = toFa(state.currentIndex + 1) + ' از ' + toFa(total);
+        el.progressFill.style.width = (((state.currentIndex) / total) * 100) + '%';
+
+        el.qCategory.textContent = q.cat;
+        el.qScore.textContent = toFa(String(q.score).replace('.', '/')) + ' نمره';
+
+        el.qText.innerHTML = q.text + (q.quote ? '<span class="q-quote">' + q.quote + '</span>' : '');
+
+        el.optionsContainer.innerHTML = '';
+        const optOrder = state.optionOrders[qId] || q.options.map(o => o.id);
+        const optMap = {};
+        q.options.forEach(o => { optMap[o.id] = o; });
+
+        optOrder.forEach(optId => {
+          const opt = optMap[optId];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.dataset.optId = opt.id;
+
+          const radio = document.createElement('span');
+          radio.className = 'option-radio';
+
+          const txt = document.createElement('span');
+          txt.textContent = opt.text;
+
+          btn.appendChild(radio);
+          btn.appendChild(txt);
+
+          btn.addEventListener('click', function () {
+            selectedOptionId = opt.id;
+            const allBtns = el.optionsContainer.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            el.btnNext.disabled = false;
+            el.skipConfirm.classList.remove('show');
+          });
+
+          el.optionsContainer.appendChild(btn);
+        });
+
+        const isLast = state.currentIndex === total - 1;
+        el.btnNext.textContent = isLast ? 'پایان و ثبت نهایی آزمون' : 'ثبت پاسخ و سؤال بعدی';
+        el.btnNext.disabled = true;
+        el.skipConfirm.classList.remove('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function advanceQuestion(chosenId) {
+        const qId = state.order[state.currentIndex];
+        if (chosenId) {
+          state.answers[qId] = chosenId;
+        } else {
+          delete state.answers[qId];
+        }
+        state.currentIndex += 1;
+        saveState();
+
+        if (state.currentIndex >= state.order.length) {
+          finishExam(false);
+        } else {
+          renderCurrentQuestion();
+        }
+      }
+
+      // ================= تایمر =================
+      function updateTimerDisplay() {
+        const remainingMs = state.endTime - Date.now();
+        if (remainingMs <= 0) {
+          el.barTimer.textContent = '00:00';
+          el.barTimer.className = 'timer-chip danger';
+          clearInterval(timerInterval);
+          finishExam(true);
+          return;
+        }
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        el.barTimer.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+
+        if (totalSec <= 120) {
+          el.barTimer.className = 'timer-chip danger';
+        } else if (totalSec <= 300) {
+          el.barTimer.className = 'timer-chip warn';
+        } else {
+          el.barTimer.className = 'timer-chip';
+        }
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        updateTimerDisplay();
+        timerInterval = setInterval(updateTimerDisplay, 1000);
+      }
+
+      // ================= پایان و ارسال به سرور =================
+      function finishExam(byTimeout) {
+        clearInterval(timerInterval);
+        if (state.status !== 'submitted') {
+          state.status = 'submitting';
+          state.finishedAt = Date.now();
+          state.durationSec = Math.max(1, Math.round((state.finishedAt - state.startedAt) / 1000));
+          state.timedOut = !!byTimeout;
+          saveState();
+        }
+
+        el.resultStudentName.textContent = 'دانش‌آموز: ' + state.name;
+        showScreen('result');
+
+        const backupPayload = {
+          n: state.name,
+          a: state.answers,
+          x: state.exits,
+          d: state.durationSec
+        };
+        const backupCode = encodeBackupCode(backupPayload);
+        el.backupCodeBox.value = backupCode;
+
+        if (state.status === 'submitted' && state.submittedResult) {
+          renderSubmittedUI(state.submittedResult);
+          return;
+        }
+
+        submitToServer();
+      }
+
+      async function submitToServer() {
+        el.submitStatusBox.className = 'alert show alert-warn';
+        el.submitStatusBox.textContent = 'در حال ارسال و ثبت پاسخ‌نامه در سرور... لطفاً صفحه را نبندید.';
+        el.retryArea.style.display = 'none';
+        el.btnRetrySubmit.disabled = true;
+
+        const payload = {
+          name: state.name,
+          answers: state.answers,
+          exits: state.exits,
+          durationSec: state.durationSec,
+          mode: state.mode + (state.timedOut ? ' (پایان زمان)' : '')
+        };
+
+        try {
+          const res = await fetchWithTimeout(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }, 18000);
+
+          const data = await res.json();
+          if (data && data.ok) {
+            state.status = 'submitted';
+            state.submittedResult = data;
+            saveState();
+            renderSubmittedUI(data);
+          } else if (data && data.duplicate) {
+            state.status = 'submitted';
+            state.submittedResult = { ok: true, duplicateMessage: data.error };
+            saveState();
+            el.submitStatusBox.className = 'alert show alert-warn';
+            el.submitStatusBox.textContent = data.error || 'پاسخ‌نامه‌ی این نام قبلاً در سرور ثبت شده است.';
+            renderMetaSummary();
+          } else {
+            throw new Error((data && data.error) || 'خطای نامشخص سرور');
+          }
+        } catch (err) {
+          el.submitStatusBox.className = 'alert show alert-danger';
+          el.submitStatusBox.textContent = 'ارسال آنلاین ناموفق بود (اختلال اینترنت). می‌توانید مجدداً تلاش کنید یا کد پشتیبان زیر را برای آموزگار بفرستید.';
+          el.retryArea.style.display = 'block';
+          el.btnRetrySubmit.disabled = false;
+          el.backupArea.style.display = 'block';
+          renderMetaSummary();
+        }
+      }
+
+      function renderSubmittedUI(resData) {
+        el.retryArea.style.display = 'none';
+        el.backupArea.style.display = 'none';
+        el.submitStatusBox.className = 'alert show alert-ok';
+        el.submitStatusBox.textContent = resData.duplicateMessage
+          ? resData.duplicateMessage
+          : 'پاسخ‌نامه‌ی شما با موفقیت در سیستم ثبت شد. خسته نباشید!';
+
+        if (resData.showScore && typeof resData.score !== 'undefined') {
+          el.scorePanel.style.display = 'block';
+          el.scoreValue.textContent = toFa(String(resData.score).replace('.', '/')) + ' از ۲۰';
+          el.statCorrect.textContent = '✅ درست: ' + toFa(resData.correct);
+          el.statWrong.textContent = '❌ غلط: ' + toFa(resData.wrong);
+          el.statBlank.textContent = '⚪ بی‌پاسخ: ' + toFa(resData.blank);
+        } else {
+          el.scorePanel.style.display = 'none';
+        }
+        renderMetaSummary();
+      }
+
+      function renderMetaSummary() {
+        const answeredCount = Object.keys(state.answers || {}).length;
+        const mins = Math.floor((state.durationSec || 0) / 60);
+        const secs = (state.durationSec || 0) % 60;
+        el.summaryMeta.style.display = 'block';
+        el.summaryMeta.innerHTML =
+          '<strong>خلاصه وضعیت:</strong>' +
+          '<ul>' +
+          '<li>پاسخ‌داده‌شده: ' + toFa(answeredCount) + ' از ۳۲ سؤال</li>' +
+          '<li>مدت‌زمان سپری‌شده: ' + toFa(mins) + ' دقیقه و ' + toFa(secs) + ' ثانیه</li>' +
+          '<li>تعداد خروج از صفحه: ' + toFa(state.exits || 0) + ' بار</li>' +
+          '</ul>';
+      }
+
+      // ================= رویدادها و ضدتقلب =================
+      document.addEventListener('visibilitychange', function () {
+        if (state && state.status === 'in_progress') {
+          if (document.hidden) {
+            state.exits = (state.exits || 0) + 1;
+            saveState();
+          } else {
+            showToast('توجه: خروج از صفحه آزمون ثبت شد (مجموع: ' + toFa(state.exits) + ' بار).');
+          }
+        }
+      });
+
+      document.addEventListener('contextmenu', function (e) {
+        if (state && state.status === 'in_progress') e.preventDefault();
+      });
+
+      el.btnStart.addEventListener('click', async function () {
+        hideLoginAlert();
+        const name = normalizeName(el.studentName.value);
+        if (name.length < 4 || name.indexOf(' ') === -1) {
+          showLoginAlert('لطفاً نام و نام خانوادگی خود را کامل و با فاصله وارد کنید (مثلاً: علی محمدی).', 'danger');
+          return;
+        }
+
+        el.btnStart.disabled = true;
+        el.btnStart.textContent = 'در حال بررسی اتصال و وضعیت آزمون...';
+
+        try {
+          const url = SCRIPT_URL + '?action=check&name=' + encodeURIComponent(name) + '&t=' + Date.now();
+          const res = await fetchWithTimeout(url, {}, 14000);
+          const data = await res.json();
+
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'پاسخ نامعتبر از سرور');
+          }
+
+          const durationMin = Number(data.durationMin) || serverDurationMin || DEFAULT_DURATION_MIN;
+          serverDurationMin = durationMin;
+          el.infoDuration.textContent = toFa(durationMin) + ' دقیقه';
+
+          if (data.open === false) {
+            showLoginAlert(data.message || 'آزمون در حال حاضر بسته است. منتظر اعلام آموزگار بمانید.', 'warn');
+            return;
+          }
+
+          if (data.duplicate) {
+            showLoginAlert(data.message || 'این نام قبلاً در آزمون شرکت کرده و پاسخ‌نامه‌اش ثبت شده است.', 'danger');
+            return;
+          }
+
+          initNewExam(name, durationMin, 'آنلاین');
+        } catch (err) {
+          showLoginAlert('اتصال به سرور برقرار نشد. اینترنت خود را بررسی کنید یا از بخش کد اضطراری زیر استفاده نمایید.', 'danger');
+          el.emergencyBox.classList.add('show');
+        } finally {
+          el.btnStart.disabled = false;
+          el.btnStart.textContent = 'بررسی و شروع آزمون';
+        }
+      });
+
+      el.btnEmergencyStart.addEventListener('click', function () {
+        hideLoginAlert();
+        const name = normalizeName(el.studentName.value);
+        if (name.length < 4 || name.indexOf(' ') === -1) {
+          showLoginAlert('ابتدا نام و نام خانوادگی خود را کامل وارد کنید.', 'danger');
+          return;
+        }
+        const code = String(el.emergencyCode.value || '').trim();
+        if (code !== EMERGENCY_CODE) {
+          showLoginAlert('کد اضطراری نادرست است.', 'danger');
+          return;
+        }
+        initNewExam(name, serverDurationMin || DEFAULT_DURATION_MIN, 'اضطراری (5820)');
+      });
+
+      el.btnNext.addEventListener('click', function () {
+        if (!selectedOptionId) return;
+        advanceQuestion(selectedOptionId);
+      });
+
+      el.btnSkipTrigger.addEventListener('click', function () {
+        el.skipConfirm.classList.add('show');
+      });
+
+      el.btnSkipNo.addEventListener('click', function () {
+        el.skipConfirm.classList.remove('show');
+      });
+
+      el.btnSkipYes.addEventListener('click', function () {
+        advanceQuestion(null);
+      });
+
+      el.btnRetrySubmit.addEventListener('click', function () {
+        submitToServer();
+      });
+
+      el.btnCopyBackup.addEventListener('click', function () {
+        const text = el.backupCodeBox.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('کد پشتیبان کپی شد. آن را برای آموزگار بفرستید.'))
+            .catch(() => fallbackCopy(el.backupCodeBox));
+        } else {
+          fallbackCopy(el.backupCodeBox);
+        }
+      });
+
+      function fallbackCopy(textarea) {
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('کد پشتیبان کپی شد.');
+        } catch (e) {
+          showToast('لطفاً متن داخل کادر را به‌صورت دستی انتخاب و کپی کنید.');
+        }
+      }
+
+      // ================= بازیابی خودکار هنگام بارگذاری صفحه =================
+      const saved = loadState();
+      if (saved && saved.status === 'in_progress') {
+        state = saved;
+        if (Date.now() >= state.endTime) {
+          finishExam(true);
+        } else {
+          startExamUI(true);
+        }
+      } else if (saved && (saved.status === 'submitting' || saved.status === 'submitted')) {
+        state = saved;
+        applyWatermark(state.name);
+        finishExam(false);
+      } else {
+        prefetchStatus();
+      }
+    })();
+  </script>
+</body>
+</html>
