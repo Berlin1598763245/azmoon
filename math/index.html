@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آزمون ریاضی پایه پنجم | فصل دوم: کسرها</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 16px 12px 48px;
+      font-family: Vazirmatn, IRANSans, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-x: hidden;
+    }
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+      opacity: 0.055;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-content: space-around;
+      gap: 48px;
+    }
+    .watermark-item {
+      transform: rotate(-28deg);
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .hidden { display: none !important; }
+    .header-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 21px; margin: 4px 0 10px; color: var(--primary-dark); }
+    h2 { font-size: 18px; margin: 0 0 12px; color: var(--primary-dark); }
+    .rules-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .rules-box ul { margin: 6px 0 0; padding-right: 18px; }
+    .rules-box li { margin-bottom: 6px; }
+    label.input-label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .pledge-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .pledge-row input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .1s, opacity .2s, background .2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); margin-top: 10px; }
+    .btn-danger { background: var(--danger); color: #fff; margin-top: 10px; }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    /* Top Exam Bar */
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .timer-pill {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      direction: ltr;
+    }
+    .timer-pill.low { background: #fecaca; color: #991b1b; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      width: 0%;
+      transition: width .3s ease;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .svg-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 6px;
+      margin: 10px 0 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .svg-box svg { max-width: 100%; height: auto; display: block; }
+
+    /* Custom CSS Vertical Fractions & BiDi Lock */
+    .math {
+      display: inline-flex;
+      align-items: center;
+      direction: ltr;
+      unicode-bidi: isolate;
+      vertical-align: middle;
+      gap: 4px;
+      margin: 0 4px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+      font-size: 0.92em;
+      vertical-align: middle;
+    }
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 5px 2px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .whole { font-size: 1.08em; }
+    .op { margin: 0 2px; font-weight: 800; }
+    .shape-box {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
+    .shape-circle {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .opt-btn:hover { border-color: #93c5fd; background: #eff6ff; }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+    .opt-label {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-label { background: var(--primary); color: #fff; }
+    .opt-content { flex: 1; }
+
+    /* Draft / Handwritten Proof Box */
+    .draft-section {
+      background: #fff7ed;
+      border: 2px solid #ea580c;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .draft-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .draft-timer {
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      direction: ltr;
+    }
+    .draft-item {
+      background: #fff;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .draft-code-tag {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .backup-box {
+      background: #f1f5f9;
+      border: 1.5px dashed #64748b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .backup-code {
+      font-family: monospace;
+      font-size: 12px;
+      word-break: break-all;
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      direction: ltr;
+      user-select: all;
+      -webkit-user-select: all;
+      margin: 8px 0;
+    }
+    .emergency-panel {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="watermarkLayer" class="watermark-layer"></div>
+
+  <div class="container">
+    <!-- صفحه ۱: ورود -->
+    <div id="screenLogin" class="card">
+      <div class="header-badge">ریاضی پایه پنجم ابتدایی • فصل دوم (کسرها)</div>
+      <h1>آزمون آنلاین فصل کسرها</h1>
+      <div class="rules-box">
+        <strong>قوانین الزامی پیش از شروع:</strong>
+        <ul>
+          <li>تعداد سؤالات: <strong>۲۰ سؤال چهارگزینه‌ای</strong> • زمان کل: <strong>۴۰ دقیقه</strong>.</li>
+          <li>بدون <strong>کاغذ چرک‌نویس و مداد</strong> آزمون را شروع نکن؛ تمام محاسبات را تمیز روی یک برگه بنویس.</li>
+          <li>امکان بازگشت به سؤال قبلی وجود ندارد؛ خروج از صفحه یا باز کردن ماشین‌حساب به‌طور خودکار ثبت می‌شود.</li>
+          <li>در پایان آزمون، سیستم <strong>۳ سؤال تصادفی</strong> از همین آزمون را نمایش می‌دهد و باید تا ۵ دقیقه عکس راه‌حل نوشته‌شده با دست‌خط خودت را در پی‌وی معلم ارسال کنی.</li>
+        </ul>
+      </div>
+
+      <label class="input-label" for="studentName">نام و نام خانوادگی دانش‌آموز:</label>
+      <input type="text" id="studentName" placeholder="مثلاً: علی محمدی" autocomplete="off" />
+
+      <label class="pledge-row">
+        <input type="checkbox" id="pledgeCheck" />
+        <span>تأیید می‌کنم بدون کمک دیگران آزمون می‌دهم، کاغذ چرک‌نویس کنار دستم است و می‌دانم نمره نهایی پس از دفاعیه ۲ دقیقه‌ای پای تخته در کلاس قطعی می‌شود.</span>
+      </label>
+
+      <button id="btnStart" class="btn btn-primary" onclick="handleStart()">بررسی و شروع آزمون</button>
+      <div id="loginStatus" class="status-msg hidden"></div>
+
+      <div id="emergencyPanel" class="emergency-panel hidden">
+        <div style="font-size:13.5px; font-weight:700; color:#991b1b; margin-bottom:8px;">
+          خطا در ارتباط با سرور. اگر معلم رمز اضطراری داده است وارد کنید:
+        </div>
+        <input type="password" id="emergencyPass" placeholder="رمز اضطراری" />
+        <button class="btn btn-danger" onclick="handleEmergencyStart()">ورود با رمز اضطراری</button>
+      </div>
+    </div>
+
+    <!-- صفحه ۲: آزمون -->
+    <div id="screenExam" class="hidden">
+      <div class="exam-topbar">
+        <div id="topStudentName" style="font-weight:700;"></div>
+        <div id="topProgressText">سؤال ۱ از ۲۰</div>
+        <div id="timerDisplay" class="timer-pill">۴۰:۰۰</div>
+      </div>
+      <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span id="qBadge"></span>
+          <span id="violBadge" style="color:#dc2626; font-weight:700;"></span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="qSvg" class="svg-box hidden"></div>
+        <div id="optionsList" class="options-list"></div>
+        <button id="btnNext" class="btn btn-primary" onclick="handleNext()" disabled>ثبت پاسخ و سؤال بعدی</button>
+      </div>
+    </div>
+
+    <!-- صفحه ۳: پایان آزمون و چرک‌نویس -->
+    <div id="screenDone" class="card hidden">
+      <div class="header-badge">پایان آزمون</div>
+      <h2 id="doneTitle">آزمون شما با موفقیت به پایان رسید</h2>
+      <div id="submitStatus" class="status-msg status-info">در حال ارسال پاسخ‌ها به سرور...</div>
+
+      <div class="draft-section">
+        <div class="draft-header">
+          <strong style="color:#9a3412; font-size:16px;">📸 مأموریت الزامی ارسال عکس چرک‌نویس</strong>
+          <span id="draftTimer" class="draft-timer">۰۵:۰۰</span>
+        </div>
+        <p style="margin:0 0 12px; font-size:14px;">
+          حداکثر تا پایان شمارش معکوس، از راه‌حل نوشته‌شده با <strong>دست‌خط خودت</strong> برای این <strong>۳ سؤال زیر</strong> عکس واضح بگیر و به پی‌وی معلم ارسال کن:
+        </p>
+        <div id="draftQuestionsContainer"></div>
+      </div>
+
+      <div id="backupContainer" class="backup-box">
+        <strong style="font-size:14px;">کد پشتیبان اضطراری (مخصوص قطعی اینترنت):</strong>
+        <div style="font-size:12.5px; color:#475569; margin-top:4px;">
+          اگر ارسال آنلاین با خطا مواجه شد، دکمه زیر را بزن و این کد را همراه با عکس چرک‌نویس برای معلم بفرست:
+        </div>
+        <div id="backupCodeBox" class="backup-code"></div>
+        <button class="btn btn-outline" onclick="copyBackupCode()">کپی کردن کد پشتیبان</button>
+        <button id="btnRetrySend" class="btn btn-primary hidden" style="margin-top:8px;" onclick="sendToServer()">تلاش مجدد برای ارسال آنلاین</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ================= تنظیمات اصلی =================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfvAVHqTGL8ZZEvNYyPYq4-8Z9Zf2rSbgv35Y3xa7fB4C4SK5jTrhcg37YbdYSKYTdpg/exec";
+const EMERGENCY_CODE = "5820";
+const EXAM_DURATION_SEC = 40 * 60; // ۴۰ دقیقه
+const STORAGE_STATE = "math_ch2_v1_state";
+const STORAGE_DONE = "math_ch2_v1_done";
+
+// ================= ابزار نمایش ریاضی و اعداد فارسی =================
+const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function toFa(v) { return String(v).replace(/\d/g, d => faDigits[d]); }
+
+function F(n, d) {
+  return `<span class="frac"><span class="num">${toFa(n)}</span><span class="den">${toFa(d)}</span></span>`;
+}
+function M(w, n, d) {
+  return `<span class="math"><span class="whole">${toFa(w)}</span>${F(n, d)}</span>`;
+}
+function Fr(n, d) {
+  return `<span class="math">${F(n, d)}</span>`;
+}
+function E(inner) {
+  return `<span class="math">${inner}</span>`;
+}
+function OP(sym) { return `<span class="op">${sym}</span>`; }
+
+// ================= تولیدکننده‌های SVG داخلی =================
+function svgNumberLine(parts, p1, p2) {
+  const x0 = 30, unitW = 96, y = 60;
+  let ticks = '';
+  const total = 3 * parts;
+  for (let i = 0; i <= total; i++) {
+    const x = x0 + (i / parts) * unitW;
+    const isMajor = (i % parts === 0);
+    const y1 = isMajor ? y - 10 : y - 5;
+    const y2 = isMajor ? y + 10 : y + 5;
+    ticks += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#0f172a" stroke-width="${isMajor ? 2.4 : 1.4}" />`;
+    if (isMajor) {
+      ticks += `<text x="${x}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${toFa(i / parts)}</text>`;
+    }
+  }
+  const px1 = x0 + (p1 / parts) * unitW;
+  const px2 = x0 + (p2 / parts) * unitW;
+  function marker(x, label, color) {
+    return `
+      <circle cx="${x}" cy="${y}" r="4.8" fill="${color}" />
+      <line x1="${x}" y1="24" x2="${x}" y2="${y - 10}" stroke="${color}" stroke-width="2.2" />
+      <polygon points="${x - 5},${y - 12} ${x + 5},${y - 12} ${x},${y - 5}" fill="${color}" />
+      <rect x="${x - 14}" y="4" width="28" height="19" rx="6" fill="${color}" />
+      <text x="${x}" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${label}</text>`;
+  }
+  return `<svg viewBox="0 0 360 95" width="350" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="${y}" x2="340" y2="${y}" stroke="#0f172a" stroke-width="2.2" />
+    <polygon points="338,${y - 5} 348,${y} 338,${y + 5}" fill="#0f172a" />
+    ${ticks}
+    ${marker(px1, '(۱)', '#2563eb')}
+    ${marker(px2, '(۲)', '#dc2626')}
+  </svg>`;
+}
+
+function svgGridSum(cols, rows, shadedCols, shadedRows) {
+  const w = 120, h = 108;
+  const cw = w / cols, rh = h / rows;
+  function rectGrid(ox, mode) {
+    let g = '';
+    if (mode === 'col') {
+      g += `<rect x="${ox}" y="12" width="${shadedCols * cw}" height="${h}" fill="#86efac" />`;
+    } else {
+      g += `<rect x="${ox}" y="${12 + (rows - shadedRows) * rh}" width="${w}" height="${shadedRows * rh}" fill="#93c5fd" />`;
+    }
+    for (let c = 1; c < cols; c++) {
+      const x = ox + c * cw;
+      g += `<line x1="${x}" y1="12" x2="${x}" y2="${12 + h}" stroke="#0f172a" stroke-width="${mode === 'col' ? 1.8 : 1.1}" ${mode === 'row' ? 'stroke-dasharray="4,3"' : ''} />`;
+    }
+    for (let r = 1; r < rows; r++) {
+      const y = 12 + r * rh;
+      g += `<line x1="${ox}" y1="${y}" x2="${ox + w}" y2="${y}" stroke="#0f172a" stroke-width="${mode === 'row' ? 1.8 : 1.1}" ${mode === 'col' ? 'stroke-dasharray="4,3"' : ''} />`;
+    }
+    g += `<rect x="${ox}" y="12" width="${w}" height="${h}" fill="none" stroke="#0f172a" stroke-width="2.2" />`;
+    return g;
+  }
+  return `<svg viewBox="0 0 320 132" width="310" xmlns="http://www.w3.org/2000/svg">
+    ${rectGrid(15, 'col')}
+    <text x="160" y="74" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">+</text>
+    ${rectGrid(185, 'row')}
+  </svg>`;
+}
+
+function svgCircleMult(parts, count, shaded) {
+  const r = 23, cy = 40;
+  function pie(cx, shadeCount, fillCol) {
+    let s = '';
+    const step = (2 * Math.PI) / parts;
+    for (let i = 0; i < parts; i++) {
+      const a1 = -Math.PI / 2 + i * step;
+      const a2 = a1 + step;
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      const fill = i < shadeCount ? fillCol : '#ffffff';
+      s += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${fill}" stroke="#0f172a" stroke-width="1.6" />`;
+    }
+    return s;
+  }
+  let out = '';
+  const unitX = 318;
+  out += pie(unitX, 0, '#fff');
+  out += `<text x="${unitX}" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">واحد</text>`;
+  out += `<line x1="280" y1="10" x2="280" y2="82" stroke="#0f172a" stroke-width="2.6" />`;
+
+  const spacing = 58;
+  const totalW = (count - 1) * spacing;
+  const startX = (268 - totalW) / 2;
+  for (let k = 0; k < count; k++) {
+    out += pie(startX + k * spacing, shaded, '#fde047');
+  }
+  return `<svg viewBox="0 0 360 92" width="350" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+function svgAreaModel(wDen, hDen) {
+  return `<svg viewBox="0 0 315 175" width="305" xmlns="http://www.w3.org/2000/svg">
+    <rect x="235" y="122" width="52" height="36" fill="#fda4af" />
+    <rect x="55" y="46" width="232" height="112" fill="none" stroke="#0f172a" stroke-width="2.2" />
+    <line x1="145" y1="46" x2="145" y2="158" stroke="#0f172a" stroke-width="1.5" />
+    <line x1="235" y1="46" x2="235" y2="158" stroke="#0f172a" stroke-width="2.2" />
+    <line x1="55" y1="122" x2="287" y2="122" stroke="#0f172a" stroke-width="2.2" />
+    <!-- برچسب‌های بالا -->
+    <text x="100" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
+    <text x="190" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
+    <text x="261" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">۱</text>
+    <line x1="252" y1="22" x2="270" y2="22" stroke="#0f172a" stroke-width="1.6" />
+    <text x="261" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${toFa(wDen)}</text>
+    <!-- برچسب‌های چپ -->
+    <text x="32" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
+    <text x="32" y="135" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">۱</text>
+    <line x1="23" y1="139" x2="41" y2="139" stroke="#0f172a" stroke-width="1.6" />
+    <text x="32" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${toFa(hDen)}</text>
+  </svg>`;
+}
+
+// ================= مخزن ۴۰ سؤال (۲۰ جایگاه × ۲ نسخه هم‌تراز) =================
+const QUESTION_SLOTS = [
+  // جایگاه ۱
+  [
+    {
+      id: 'q01a', topic: 'درس ۱: محور اعداد', needsWork: false,
+      text: 'در محور اعداد زیر، عدد مخلوطِ نقطه (۱) و کسر بزرگ‌تر از واحدِ نقطه (۲) به ترتیب کدام‌اند؟',
+      svg: svgNumberLine(4, 5, 11),
+      opts: [
+        { k:'a', h: `${M(1,1,4)} و ${Fr(11,4)}` },
+        { k:'b', h: `${M(1,1,4)} و ${Fr(11,12)}` },
+        { k:'c', h: `${M(1,1,3)} و ${Fr(11,4)}` },
+        { k:'d', h: `${M(1,1,3)} و ${Fr(11,12)}` }
+      ]
+    },
+    {
+      id: 'q01b', topic: 'درس ۱: محور اعداد', needsWork: false,
+      text: 'در محور اعداد زیر، عدد مخلوطِ نقطه (۱) و کسر بزرگ‌تر از واحدِ نقطه (۲) به ترتیب کدام‌اند؟',
+      svg: svgNumberLine(5, 7, 13),
+      opts: [
+        { k:'a', h: `${M(1,2,5)} و ${Fr(13,5)}` },
+        { k:'b', h: `${M(1,2,5)} و ${Fr(13,15)}` },
+        { k:'c', h: `${M(1,2,4)} و ${Fr(13,5)}` },
+        { k:'d', h: `${M(1,2,4)} و ${Fr(13,15)}` }
+      ]
+    }
+  ],
+  // جایگاه ۲
+  [
+    {
+      id: 'q02a', topic: 'درس ۱: مقایسه کسرها', needsWork: false,
+      text: 'در کدام‌یک از نامساوی‌های زیر، علامت مقایسه <u>نادرست</u> قرار داده شده است؟',
+      opts: [
+        { k:'a', h: E(`${F(19,4)} ${OP('>')} <span class="whole">۴</span>${F(2,4)}`) },
+        { k:'b', h: E(`<span class="whole">۳</span>${F(5,6)} ${OP('<')} ${F(24,6)}`) },
+        { k:'c', h: E(`${F(5,8)} ${OP('>')} ${F(3,5)}`) },
+        { k:'d', h: E(`${F(7,12)} ${OP('>')} ${F(3,5)}`) }
+      ]
+    },
+    {
+      id: 'q02b', topic: 'درس ۱: مقایسه کسرها', needsWork: false,
+      text: 'در کدام‌یک از نامساوی‌های زیر، علامت مقایسه <u>نادرست</u> قرار داده شده است؟',
+      opts: [
+        { k:'a', h: E(`${F(23,5)} ${OP('>')} <span class="whole">۴</span>${F(2,5)}`) },
+        { k:'b', h: E(`<span class="whole">۲</span>${F(6,7)} ${OP('<')} ${F(21,7)}`) },
+        { k:'c', h: E(`${F(5,6)} ${OP('>')} ${F(4,5)}`) },
+        { k:'d', h: E(`${F(5,9)} ${OP('>')} ${F(4,7)}`) }
+      ]
+    }
+  ],
+  // جایگاه ۳
+  [
+    {
+      id: 'q03a', topic: 'درس ۱: کسر معیار', needsWork: false,
+      text: `کدام‌یک از کسرهای زیر به کسر ${Fr(1,2)} <u>نزدیک‌تر</u> است؟`,
+      opts: [
+        { k:'a', h: Fr(9,20) },
+        { k:'b', h: Fr(7,12) },
+        { k:'c', h: Fr(3,5) },
+        { k:'d', h: Fr(5,8) }
+      ]
+    },
+    {
+      id: 'q03b', topic: 'درس ۱: کسر معیار', needsWork: false,
+      text: `کدام‌یک از کسرهای زیر به کسر ${Fr(1,2)} <u>نزدیک‌تر</u> است؟`,
+      opts: [
+        { k:'a', h: Fr(11,24) },
+        { k:'b', h: Fr(9,16) },
+        { k:'c', h: Fr(7,12) },
+        { k:'d', h: Fr(2,5) }
+      ]
+    }
+  ],
+  // جایگاه ۴
+  [
+    {
+      id: 'q04a', topic: 'درس ۲: مدل هندسی جمع', needsWork: false,
+      text: 'شکل زیر مدل هندسی کدام جمع کسری و حاصل درست آن به صورت عدد مخلوط است؟',
+      svg: svgGridSum(3, 4, 2, 3),
+      opts: [
+        { k:'a', h: E(`${F(2,3)} ${OP('+')} ${F(3,4)} ${OP('=')} <span class="whole">۱</span>${F(5,12)}`) },
+        { k:'b', h: E(`${F(2,3)} ${OP('+')} ${F(3,4)} ${OP('=')} ${F(5,7)}`) },
+        { k:'c', h: E(`${F(2,3)} ${OP('+')} ${F(3,4)} ${OP('=')} <span class="whole">۱</span>${F(7,12)}`) },
+        { k:'d', h: E(`${F(2,4)} ${OP('+')} ${F(3,3)} ${OP('=')} <span class="whole">۱</span>${F(1,2)}`) }
+      ]
+    },
+    {
+      id: 'q04b', topic: 'درس ۲: مدل هندسی جمع', needsWork: false,
+      text: 'شکل زیر مدل هندسی کدام جمع کسری و حاصل درست آن به صورت عدد مخلوط است؟',
+      svg: svgGridSum(5, 3, 3, 2),
+      opts: [
+        { k:'a', h: E(`${F(3,5)} ${OP('+')} ${F(2,3)} ${OP('=')} <span class="whole">۱</span>${F(4,15)}`) },
+        { k:'b', h: E(`${F(3,5)} ${OP('+')} ${F(2,3)} ${OP('=')} ${F(5,8)}`) },
+        { k:'c', h: E(`${F(3,5)} ${OP('+')} ${F(2,3)} ${OP('=')} <span class="whole">۱</span>${F(6,15)}`) },
+        { k:'d', h: E(`${F(3,3)} ${OP('+')} ${F(2,5)} ${OP('=')} <span class="whole">۱</span>${F(2,5)}`) }
+      ]
+    }
+  ],
+  // جایگاه ۵
+  [
+    {
+      id: 'q05a', topic: 'درس ۲: جمع و تفریق مخلوط', needsWork: true,
+      text: `حاصل دو عبارت ${E(`<span class="whole">۳</span>${F(5,6)} ${OP('+')} <span class="whole">۲</span>${F(3,4)}`)} و ${E(`<span class="whole">۶</span>${F(1,3)} ${OP('−')} <span class="whole">۲</span>${F(5,6)}`)} پس از ساده‌سازی، به ترتیب کدام است؟`,
+      opts: [
+        { k:'a', h: `${M(6,7,12)} و ${M(3,1,2)}` },
+        { k:'b', h: `${M(6,7,12)} و ${M(4,1,2)}` },
+        { k:'c', h: `${M(5,7,12)} و ${M(3,1,2)}` },
+        { k:'d', h: `${M(5,7,12)} و ${M(4,1,2)}` }
+      ]
+    },
+    {
+      id: 'q05b', topic: 'درس ۲: جمع و تفریق مخلوط', needsWork: true,
+      text: `حاصل دو عبارت ${E(`<span class="whole">۲</span>${F(4,5)} ${OP('+')} <span class="whole">۳</span>${F(1,2)}`)} و ${E(`<span class="whole">۷</span>${F(1,5)} ${OP('−')} <span class="whole">۲</span>${F(7,10)}`)} پس از ساده‌سازی، به ترتیب کدام است؟`,
+      opts: [
+        { k:'a', h: `${M(6,3,10)} و ${M(4,1,2)}` },
+        { k:'b', h: `${M(6,3,10)} و ${M(5,1,2)}` },
+        { k:'c', h: `${M(5,3,10)} و ${M(4,1,2)}` },
+        { k:'d', h: `${M(5,3,10)} و ${M(5,1,2)}` }
+      ]
+    }
+  ],
+  // جایگاه ۶
+  [
+    {
+      id: 'q06a', topic: 'درس ۲: مسئله دومرحله‌ای', needsWork: true,
+      text: `در یک مخزن، ۸ لیتر آب وجود دارد. ابتدا ${M(2,3,4)} لیتر و سپس ${M(1,5,6)} لیتر از آن مصرف شد. چند لیتر آب در مخزن <u>باقی مانده</u> است؟`,
+      opts: [
+        { k:'a', h: `${M(3,5,12)} لیتر` },
+        { k:'b', h: `${M(4,5,12)} لیتر` },
+        { k:'c', h: `${M(4,7,12)} لیتر` },
+        { k:'d', h: `${M(3,7,12)} لیتر` }
+      ]
+    },
+    {
+      id: 'q06b', topic: 'درس ۲: مسئله دومرحله‌ای', needsWork: true,
+      text: `طنابی به طول ۹ متر داریم. ابتدا ${M(3,2,3)} متر و سپس ${M(2,3,4)} متر از آن بریدیم. چند متر از طناب <u>باقی مانده</u> است؟`,
+      opts: [
+        { k:'a', h: `${M(2,7,12)} متر` },
+        { k:'b', h: `${M(3,7,12)} متر` },
+        { k:'c', h: `${M(6,5,12)} متر` },
+        { k:'d', h: `${M(2,5,12)} متر` }
+      ]
+    }
+  ],
+  // جایگاه ۷
+  [
+    {
+      id: 'q07a', topic: 'درس ۲: استدلال واحد کل', needsWork: true,
+      text: `سارا می‌خواهد یک کیف و یک کتاب بخرد. قیمت کیف ${Fr(3,5)} پول او و قیمت کتاب ${Fr(1,2)} پول اوست. کدام جمله درست است؟`,
+      opts: [
+        { k:'a', h: `نمی‌تواند هر دو را بخرد و به اندازه ${Fr(1,10)} پولش کم می‌آورد.` },
+        { k:'b', h: `می‌تواند هر دو را بخرد و ${Fr(1,10)} پولش باقی می‌ماند.` },
+        { k:'c', h: `می‌تواند هر دو را بخرد و ${Fr(3,7)} پولش باقی می‌ماند.` },
+        { k:'d', h: `نمی‌تواند هر دو را بخرد و به اندازه ${Fr(1,5)} پولش کم می‌آورد.` }
+      ]
+    },
+    {
+      id: 'q07b', topic: 'درس ۲: استدلال واحد کل', needsWork: true,
+      text: `رضا می‌خواهد یک کفش و یک کوله‌پشتی بخرد. قیمت کفش ${Fr(2,3)} پول او و قیمت کوله‌پشتی ${Fr(1,2)} پول اوست. کدام جمله درست است؟`,
+      opts: [
+        { k:'a', h: `نمی‌تواند هر دو را بخرد و به اندازه ${Fr(1,6)} پولش کم می‌آورد.` },
+        { k:'b', h: `می‌تواند هر دو را بخرد و ${Fr(1,6)} پولش باقی می‌ماند.` },
+        { k:'c', h: `می‌تواند هر دو را بخرد و ${Fr(2,5)} پولش باقی می‌ماند.` },
+        { k:'d', h: `نمی‌تواند هر دو را بخرد و به اندازه ${Fr(1,3)} پولش کم می‌آورد.` }
+      ]
+    }
+  ],
+  // جایگاه ۸
+  [
+    {
+      id: 'q08a', topic: 'درس ۳: شکل ضرب کسرها', needsWork: false,
+      text: 'عبارت ضرب و حاصل درستِ مربوط به شکل زیر کدام است؟',
+      svg: svgCircleMult(4, 3, 3),
+      opts: [
+        { k:'a', h: E(`۳ ${OP('×')} ${F(3,4)} ${OP('=')} <span class="whole">۲</span>${F(1,4)}`) },
+        { k:'b', h: E(`۴ ${OP('×')} ${F(3,4)} ${OP('=')} ۳`) },
+        { k:'c', h: E(`۳ ${OP('×')} ${F(3,4)} ${OP('=')} ${F(9,12)}`) },
+        { k:'d', h: E(`۳ ${OP('×')} ${F(1,4)} ${OP('=')} ${F(3,4)}`) }
+      ]
+    },
+    {
+      id: 'q08b', topic: 'درس ۳: شکل ضرب کسرها', needsWork: false,
+      text: 'عبارت ضرب و حاصل درستِ مربوط به شکل زیر کدام است؟',
+      svg: svgCircleMult(5, 4, 3),
+      opts: [
+        { k:'a', h: E(`۴ ${OP('×')} ${F(3,5)} ${OP('=')} <span class="whole">۲</span>${F(2,5)}`) },
+        { k:'b', h: E(`۵ ${OP('×')} ${F(3,5)} ${OP('=')} ۳`) },
+        { k:'c', h: E(`۴ ${OP('×')} ${F(3,5)} ${OP('=')} ${F(12,20)}`) },
+        { k:'d', h: E(`۴ ${OP('×')} ${F(2,5)} ${OP('=')} <span class="whole">۱</span>${F(3,5)}`) }
+      ]
+    }
+  ],
+  // جایگاه ۹
+  [
+    {
+      id: 'q09a', topic: 'درس ۳: کسری از یک کسر', needsWork: true,
+      text: `کشاورزی در ${Fr(3,5)} زمین خود درخت میوه کاشته است. اگر ${Fr(2,3)} این درخت‌های میوه، درخت سیب و بقیه آن‌ها درخت گلابی باشند، درخت‌های <u>گلابی</u> چه کسری از کل زمین هستند؟`,
+      opts: [
+        { k:'a', h: Fr(1,5) },
+        { k:'b', h: Fr(2,5) },
+        { k:'c', h: Fr(2,15) },
+        { k:'d', h: Fr(4,15) }
+      ]
+    },
+    {
+      id: 'q09b', topic: 'درس ۳: کسری از یک کسر', needsWork: true,
+      text: `در یک مدرسه، ${Fr(4,7)} دانش‌آموزان در کلاس‌های ورزشی ثبت‌نام کرده‌اند. اگر ${Fr(3,4)} این دانش‌آموزان در رشته فوتبال و بقیه در رشته والیبال باشند، دانش‌آموزان رشته <u>والیبال</u> چه کسری از کل دانش‌آموزان مدرسه هستند؟`,
+      opts: [
+        { k:'a', h: Fr(1,7) },
+        { k:'b', h: Fr(3,7) },
+        { k:'c', h: Fr(3,28) },
+        { k:'d', h: Fr(9,28) }
+      ]
+    }
+  ],
+  // جایگاه ۱۰
+  [
+    {
+      id: 'q10a', topic: 'درس ۳: مقایسه خرج و باقی‌مانده', needsWork: true,
+      text: `علی ۶٬۰۰۰ تومان و محمد ۵٬۰۰۰ تومان پول دارند. علی ${Fr(3,4)} پول خود و محمد ${Fr(3,5)} پول خود را خرج کرده است. کدام‌یک پول <u>بیشتری</u> برایش <u>باقی مانده</u> است و چقدر بیشتر؟`,
+      opts: [
+        { k:'a', h: 'محمد؛ ۵۰۰ تومان بیشتر' },
+        { k:'b', h: 'علی؛ ۱٬۵۰۰ تومان بیشتر' },
+        { k:'c', h: 'علی؛ ۵۰۰ تومان بیشتر' },
+        { k:'d', h: 'پول باقی‌مانده هر دو با هم برابر است.' }
+      ]
+    },
+    {
+      id: 'q10b', topic: 'درس ۳: مقایسه خرج و باقی‌مانده', needsWork: true,
+      text: `مینا ۹٬۰۰۰ تومان و زهرا ۷٬۰۰۰ تومان پول دارند. مینا ${Fr(5,6)} پول خود و زهرا ${Fr(5,7)} پول خود را خرج کرده است. کدام‌یک پول <u>بیشتری</u> برایش <u>باقی مانده</u> است و چقدر بیشتر؟`,
+      opts: [
+        { k:'a', h: 'زهرا؛ ۵۰۰ تومان بیشتر' },
+        { k:'b', h: 'مینا؛ ۲٬۵۰۰ تومان بیشتر' },
+        { k:'c', h: 'مینا؛ ۵۰۰ تومان بیشتر' },
+        { k:'d', h: 'پول باقی‌مانده هر دو با هم برابر است.' }
+      ]
+    }
+  ],
+  // جایگاه ۱۱
+  [
+    {
+      id: 'q11a', topic: 'درس ۴: مقایسه سهم‌های کسری', needsWork: true,
+      text: '۷ کیک هم‌اندازه داریم؛ ۳ کیک را میان اعضای یک گروه ۸ نفره و ۴ کیک دیگر را میان اعضای یک گروه ۹ نفره به طور مساوی تقسیم می‌کنیم. به افراد کدام گروه سهم بیشتری می‌رسد و چقدر بیشتر؟',
+      opts: [
+        { k:'a', h: `گروه ۹ نفره؛ ${Fr(5,72)} کیک بیشتر` },
+        { k:'b', h: `گروه ۸ نفره؛ ${Fr(5,72)} کیک بیشتر` },
+        { k:'c', h: `گروه ۹ نفره؛ ${Fr(1,17)} کیک بیشتر` },
+        { k:'d', h: 'گروه ۸ نفره؛ زیرا تعداد نفرات آن کمتر است.' }
+      ]
+    },
+    {
+      id: 'q11b', topic: 'درس ۴: مقایسه سهم‌های کسری', needsWork: true,
+      text: '۹ کیک هم‌اندازه داریم؛ ۴ کیک را میان اعضای یک گروه ۷ نفره و ۵ کیک دیگر را میان اعضای یک گروه ۸ نفره به طور مساوی تقسیم می‌کنیم. به افراد کدام گروه سهم بیشتری می‌رسد و چقدر بیشتر؟',
+      opts: [
+        { k:'a', h: `گروه ۸ نفره؛ ${Fr(3,56)} کیک بیشتر` },
+        { k:'b', h: `گروه ۷ نفره؛ ${Fr(3,56)} کیک بیشتر` },
+        { k:'c', h: `گروه ۸ نفره؛ ${Fr(1,15)} کیک بیشتر` },
+        { k:'d', h: 'گروه ۷ نفره؛ زیرا تعداد نفرات آن کمتر است.' }
+      ]
+    }
+  ],
+  // جایگاه ۱۲
+  [
+    {
+      id: 'q12a', topic: 'درس ۴: محاسبه تقسیم کسرها', needsWork: true,
+      text: `حاصل دو تقسیم ${E(`${F(3,5)} ${OP('÷')} ۶`)} و ${E(`۶ ${OP('÷')} ${F(1,4)}`)} پس از ساده‌سازی، به ترتیب کدام است؟`,
+      opts: [
+        { k:'a', h: `${Fr(1,10)} و ۲۴` },
+        { k:'b', h: `${Fr(1,10)} و ${M(1,1,2)}` },
+        { k:'c', h: `${Fr(2,5)} و ۲۴` },
+        { k:'d', h: `${Fr(2,5)} و ${M(1,1,2)}` }
+      ]
+    },
+    {
+      id: 'q12b', topic: 'درس ۴: محاسبه تقسیم کسرها', needsWork: true,
+      text: `حاصل دو تقسیم ${E(`${F(4,7)} ${OP('÷')} ۸`)} و ${E(`۸ ${OP('÷')} ${F(1,3)}`)} پس از ساده‌سازی، به ترتیب کدام است؟`,
+      opts: [
+        { k:'a', h: `${Fr(1,14)} و ۲۴` },
+        { k:'b', h: `${Fr(1,14)} و ${M(2,2,3)}` },
+        { k:'c', h: `${Fr(2,7)} و ۲۴` },
+        { k:'d', h: `${Fr(2,7)} و ${M(2,2,3)}` }
+      ]
+    }
+  ],
+  // جایگاه ۱۳
+  [
+    {
+      id: 'q13a', topic: 'درس ۴: مسئله بسته‌بندی', needsWork: true,
+      text: `فروشنده‌ای ۸ کیلوگرم کشمش داشت. او ۲ کیلوگرم آن را فروخت و بقیه کشمش‌ها را در بسته‌های ${Fr(1,3)} کیلوگرمی ریخت. چند بسته کشمش به دست آمد؟`,
+      opts: [
+        { k:'a', h: '۱۸ بسته' },
+        { k:'b', h: '۲۴ بسته' },
+        { k:'c', h: '۲ بسته' },
+        { k:'d', h: '۹ بسته' }
+      ]
+    },
+    {
+      id: 'q13b', topic: 'درس ۴: مسئله بسته‌بندی', needsWork: true,
+      text: `فروشنده‌ای ۱۰ کیلوگرم چای داشت. او ۲ کیلوگرم آن را فروخت و بقیه چای را در بسته‌های ${Fr(1,4)} کیلوگرمی ریخت. چند بسته چای به دست آمد؟`,
+      opts: [
+        { k:'a', h: '۳۲ بسته' },
+        { k:'b', h: '۴۰ بسته' },
+        { k:'c', h: '۲ بسته' },
+        { k:'d', h: '۱۲ بسته' }
+      ]
+    }
+  ],
+  // جایگاه ۱۴
+  [
+    {
+      id: 'q14a', topic: 'درس ۵: مدل مساحتی ضرب', needsWork: true,
+      text: `در شکل زیر که مدل مساحتی ضرب ${E(`<span class="whole">۱</span>${F(1,3)} ${OP('×')} <span class="whole">۲</span>${F(1,4)}`)} است، مساحت قسمت رنگ‌شده و مساحت کل مستطیل به ترتیب کدام‌اند؟`,
+      svg: svgAreaModel(4, 3),
+      opts: [
+        { k:'a', h: `${Fr(1,12)} و ۳` },
+        { k:'b', h: `${Fr(1,12)} و ${M(2,1,12)}` },
+        { k:'c', h: `${Fr(1,7)} و ۳` },
+        { k:'d', h: `${Fr(1,7)} و ${M(2,1,7)}` }
+      ]
+    },
+    {
+      id: 'q14b', topic: 'درس ۵: مدل مساحتی ضرب', needsWork: true,
+      text: `در شکل زیر که مدل مساحتی ضرب ${E(`<span class="whole">۱</span>${F(1,5)} ${OP('×')} <span class="whole">۲</span>${F(1,2)}`)} است، مساحت قسمت رنگ‌شده و مساحت کل مستطیل به ترتیب کدام‌اند؟`,
+      svg: svgAreaModel(2, 5),
+      opts: [
+        { k:'a', h: `${Fr(1,10)} و ۳` },
+        { k:'b', h: `${Fr(1,10)} و ${M(2,1,10)}` },
+        { k:'c', h: `${Fr(1,7)} و ۳` },
+        { k:'d', h: `${Fr(1,7)} و ${M(2,1,7)}` }
+      ]
+    }
+  ],
+  // جایگاه ۱۵
+  [
+    {
+      id: 'q15a', topic: 'درس ۵: ضرب عددهای مخلوط', needsWork: true,
+      text: `حاصل ضرب ${E(`<span class="whole">۳</span>${F(3,7)} ${OP('×')} <span class="whole">۱</span>${F(5,16)}`)} پس از ساده‌سازی کامل به صورت عدد مخلوط کدام است؟`,
+      opts: [
+        { k:'a', h: M(4,1,2) },
+        { k:'b', h: M(3,15,112) },
+        { k:'c', h: M(3,1,2) },
+        { k:'d', h: M(4,1,4) }
+      ]
+    },
+    {
+      id: 'q15b', topic: 'درس ۵: ضرب عددهای مخلوط', needsWork: true,
+      text: `حاصل ضرب ${E(`<span class="whole">۳</span>${F(1,5)} ${OP('×')} <span class="whole">۲</span>${F(1,12)}`)} پس از ساده‌سازی کامل به صورت عدد مخلوط کدام است؟`,
+      opts: [
+        { k:'a', h: M(6,2,3) },
+        { k:'b', h: M(6,1,60) },
+        { k:'c', h: M(5,2,3) },
+        { k:'d', h: M(6,1,3) }
+      ]
+    }
+  ],
+  // جایگاه ۱۶
+  [
+    {
+      id: 'q16a', topic: 'درس ۵: ساده‌سازی پیش از ضرب', needsWork: true,
+      text: `<u>ساده‌ترین شکل</u> کسر ${E(`<span class="frac"><span class="num">۱۴ × ۱۵</span><span class="den">۲۵ × ۲۱</span></span>`)} کدام است؟`,
+      opts: [
+        { k:'a', h: Fr(2,5) },
+        { k:'b', h: Fr(6,15) },
+        { k:'c', h: Fr(3,5) },
+        { k:'d', h: Fr(4,15) }
+      ]
+    },
+    {
+      id: 'q16b', topic: 'درس ۵: ساده‌سازی پیش از ضرب', needsWork: true,
+      text: `<u>ساده‌ترین شکل</u> کسر ${E(`<span class="frac"><span class="num">۱۶ × ۱۵</span><span class="den">۲۰ × ۱۸</span></span>`)} کدام است؟`,
+      opts: [
+        { k:'a', h: Fr(2,3) },
+        { k:'b', h: Fr(4,6) },
+        { k:'c', h: Fr(3,4) },
+        { k:'d', h: Fr(5,6) }
+      ]
+    }
+  ],
+  // جایگاه ۱۷
+  [
+    {
+      id: 'q17a', topic: 'درس ۵: مساحت تقریبی و دقیق', needsWork: true,
+      text: `زمینی مستطیل‌شکل به طول ${M(5,3,4)} متر و عرض ${M(3,1,5)} متر داریم. مساحت <u>تقریبی</u> (با گرد کردن ابعاد به نزدیک‌ترین عدد طبیعی) و مساحت <u>دقیق</u> این زمین به ترتیب کدام‌اند؟`,
+      opts: [
+        { k:'a', h: `تقریبی ۱۸ و دقیق ${M(18,2,5)} متر مربع` },
+        { k:'b', h: `تقریبی ۱۸ و دقیق ${M(15,3,20)} متر مربع` },
+        { k:'c', h: `تقریبی ۱۵ و دقیق ${M(18,2,5)} متر مربع` },
+        { k:'d', h: `تقریبی ۱۵ و دقیق ${M(15,3,20)} متر مربع` }
+      ]
+    },
+    {
+      id: 'q17b', topic: 'درس ۵: مساحت تقریبی و دقیق', needsWork: true,
+      text: `زمینی مستطیل‌شکل به طول ${M(6,4,5)} متر و عرض ${M(4,1,6)} متر داریم. مساحت <u>تقریبی</u> (با گرد کردن ابعاد به نزدیک‌ترین عدد طبیعی) و مساحت <u>دقیق</u> این زمین به ترتیب کدام‌اند؟`,
+      opts: [
+        { k:'a', h: `تقریبی ۲۸ و دقیق ${M(28,1,3)} متر مربع` },
+        { k:'b', h: `تقریبی ۲۸ و دقیق ${M(24,2,15)} متر مربع` },
+        { k:'c', h: `تقریبی ۲۴ و دقیق ${M(28,1,3)} متر مربع` },
+        { k:'d', h: `تقریبی ۲۴ و دقیق ${M(24,2,15)} متر مربع` }
+      ]
+    }
+  ],
+  // جایگاه ۱۸
+  [
+    {
+      id: 'q18a', topic: 'مرور فصل: خطایابی', needsWork: false,
+      text: 'کدام‌یک از تساوی‌های زیر <u>درست</u> است؟',
+      opts: [
+        { k:'a', h: E(`<span class="whole">۵</span>${F(1,6)} ${OP('−')} ${F(5,6)} ${OP('=')} <span class="whole">۵</span>${F(4,6)}`) },
+        { k:'b', h: E(`${F(1,15)} ${OP('÷')} ۳ ${OP('=')} ${F(1,5)}`) },
+        { k:'c', h: E(`۳ ${OP('÷')} ${F(1,4)} ${OP('=')} ${F(1,4)} ${OP('÷')} ۳`) },
+        { k:'d', h: E(`${F(4,9)} ${OP('×')} ${F(15,16)} ${OP('=')} ${F(5,12)}`) }
+      ]
+    },
+    {
+      id: 'q18b', topic: 'مرور فصل: خطایابی', needsWork: false,
+      text: 'کدام‌یک از تساوی‌های زیر <u>درست</u> است؟',
+      opts: [
+        { k:'a', h: E(`<span class="whole">۶</span>${F(1,5)} ${OP('−')} ${F(4,5)} ${OP('=')} <span class="whole">۶</span>${F(3,5)}`) },
+        { k:'b', h: E(`${F(1,16)} ${OP('÷')} ۴ ${OP('=')} ${F(1,4)}`) },
+        { k:'c', h: E(`۵ ${OP('÷')} ${F(1,2)} ${OP('=')} ${F(1,2)} ${OP('÷')} ۵`) },
+        { k:'d', h: E(`${F(6,7)} ${OP('×')} ${F(14,15)} ${OP('=')} ${F(4,5)}`) }
+      ]
+    }
+  ],
+  // جایگاه ۱۹
+  [
+    {
+      id: 'q19a', topic: 'مرور فصل: نامساوی کسرها', needsWork: false,
+      text: `کدام کسر زیر را می‌توان در جای خالی قرار داد تا نامساوی ${E(`${F(1,3)} ${OP('<')} <span class="shape-box"></span> ${OP('<')} ${F(1,2)}`)} <u>درست</u> باشد؟`,
+      opts: [
+        { k:'a', h: Fr(5,12) },
+        { k:'b', h: Fr(2,6) },
+        { k:'c', h: Fr(4,7) },
+        { k:'d', h: Fr(2,7) }
+      ]
+    },
+    {
+      id: 'q19b', topic: 'مرور فصل: نامساوی کسرها', needsWork: false,
+      text: `کدام کسر زیر را می‌توان در جای خالی قرار داد تا نامساوی ${E(`${F(1,4)} ${OP('<')} <span class="shape-box"></span> ${OP('<')} ${F(1,3)}`)} <u>درست</u> باشد؟`,
+      opts: [
+        { k:'a', h: Fr(7,24) },
+        { k:'b', h: Fr(2,8) },
+        { k:'c', h: Fr(2,5) },
+        { k:'d', h: Fr(1,5) }
+      ]
+    }
+  ],
+  // جایگاه ۲۰
+  [
+    {
+      id: 'q20a', topic: 'مرور فصل: مجهول‌یابی', needsWork: true,
+      text: `در دو تساوی ${E(`<span class="shape-box"></span> ${OP('−')} <span class="whole">۱</span>${F(3,5)} ${OP('=')} <span class="whole">۲</span>${F(4,5)}`)} و ${E(`${F(5,8)} ${OP('×')} <span class="shape-circle"></span> ${OP('=')} ۱`)} به ترتیب به جای مربع و دایره کدام عددها باید قرار بگیرند؟`,
+      opts: [
+        { k:'a', h: `${M(4,2,5)} و ${Fr(8,5)}` },
+        { k:'b', h: `${M(4,2,5)} و ${Fr(3,8)}` },
+        { k:'c', h: `${M(1,1,5)} و ${Fr(8,5)}` },
+        { k:'d', h: `${M(1,1,5)} و ${Fr(3,8)}` }
+      ]
+    },
+    {
+      id: 'q20b', topic: 'مرور فصل: مجهول‌یابی', needsWork: true,
+      text: `در دو تساوی ${E(`<span class="shape-box"></span> ${OP('−')} <span class="whole">۲</span>${F(4,7)} ${OP('=')} <span class="whole">۳</span>${F(5,7)}`)} و ${E(`${F(4,9)} ${OP('×')} <span class="shape-circle"></span> ${OP('=')} ۱`)} به ترتیب به جای مربع و دایره کدام عددها باید قرار بگیرند؟`,
+      opts: [
+        { k:'a', h: `${M(6,2,7)} و ${Fr(9,4)}` },
+        { k:'b', h: `${M(6,2,7)} و ${Fr(5,9)}` },
+        { k:'c', h: `${M(1,1,7)} و ${Fr(9,4)}` },
+        { k:'d', h: `${M(1,1,7)} و ${Fr(5,9)}` }
+      ]
+    }
+  ]
+];
+
+const ALL_Q_MAP = {};
+QUESTION_SLOTS.forEach(pair => pair.forEach(q => { ALL_Q_MAP[q.id] = q; }));
+
+// ================= متغیرهای وضعیت =================
+let state = null;
+let selectedOpt = null;
+let qStartTime = Date.now();
+let examTimerInterval = null;
+let draftTimerInterval = null;
+let lastViolationTs = 0;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showLoginStatus(msg, type) {
+  const el = document.getElementById('loginStatus');
+  el.textContent = msg;
+  el.className = 'status-msg ' + type;
+  el.classList.remove('hidden');
+}
+
+function buildWatermark(name) {
+  const layer = document.getElementById('watermarkLayer');
+  layer.innerHTML = '';
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    d.className = 'watermark-item';
+    d.textContent = name;
+    layer.appendChild(d);
+  }
+  layer.style.display = 'flex';
+}
+
+// ================= بررسی بازیابی نشست قبلی هنگام باز شدن صفحه =================
+window.addEventListener('DOMContentLoaded', () => {
+  const doneRaw = localStorage.getItem(STORAGE_DONE);
+  if (doneRaw) {
+    try {
+      const doneData = JSON.parse(doneRaw);
+      renderDoneScreen(doneData, false);
+      return;
+    } catch (e) {}
+  }
+  const activeRaw = localStorage.getItem(STORAGE_STATE);
+  if (activeRaw) {
+    try {
+      state = JSON.parse(activeRaw);
+      state.violations = (state.violations || 0) + 1; // رفرش صفحه به‌عنوان تخلف ثبت می‌شود
+      saveState();
+      enterExamUI();
+      return;
+    } catch (e) {}
+  }
+});
+
+// ================= ورود و شروع آزمون =================
+async function handleStart() {
+  const name = document.getElementById('studentName').value.trim();
+  const pledged = document.getElementById('pledgeCheck').checked;
+  if (name.length < 4) {
+    showLoginStatus('لطفاً نام و نام خانوادگی کامل خود را وارد کنید.', 'status-err');
+    return;
+  }
+  if (!pledged) {
+    showLoginStatus('ابتدا تیک تعهدنامه و آماده بودن کاغذ چرک‌نویس را بزنید.', 'status-err');
+    return;
+  }
+
+  const btn = document.getElementById('btnStart');
+  btn.disabled = true;
+  showLoginStatus('در حال بررسی وضعیت آزمون روی سرور...', 'status-info');
+
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=check&name=${encodeURIComponent(name)}`);
+    const data = await res.json();
+    if (!data.open) {
+      showLoginStatus('آزمون در حال حاضر «بسته» است. منتظر اعلام معلم بمانید.', 'status-err');
+      btn.disabled = false;
+      return;
+    }
+    if (data.duplicate) {
+      showLoginStatus('این نام قبلاً در آزمون شرکت کرده است و امکان شرکت مجدد نیست.', 'status-err');
+      btn.disabled = false;
+      return;
+    }
+    startNewExam(name);
+  } catch (err) {
+    showLoginStatus('ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید یا از رمز اضطراری استفاده نمایید.', 'status-err');
+    document.getElementById('emergencyPanel').classList.remove('hidden');
+    btn.disabled = false;
+  }
+}
+
+function handleEmergencyStart() {
+  const pass = document.getElementById('emergencyPass').value.trim();
+  const name = document.getElementById('studentName').value.trim();
+  const pledged = document.getElementById('pledgeCheck').checked;
+  if (name.length < 4 || !pledged) {
+    showLoginStatus('نام کامل و تیک تعهدنامه الزامی است.', 'status-err');
+    return;
+  }
+  if (pass !== EMERGENCY_CODE) {
+    showLoginStatus('رمز اضطراری اشتباه است.', 'status-err');
+    return;
+  }
+  startNewExam(name);
+}
+
+function startNewExam(name) {
+  // انتخاب ۱ نسخه هم‌تراز از هر ۲۰ جایگاه + تصادفی‌سازی ترتیب سؤالات و گزینه‌ها
+  const drawn = QUESTION_SLOTS.map(pair => {
+    const pick = pair[Math.random() < 0.5 ? 0 : 1];
+    return {
+      id: pick.id,
+      optOrder: shuffle(pick.opts.map(o => o.k))
+    };
+  });
+  const shuffledPlan = shuffle(drawn);
+
+  // انتخاب ۳ سؤال محاسباتی تصادفی برای ارسال عکس چرک‌نویس
+  const workPool = shuffledPlan.filter(item => ALL_Q_MAP[item.id].needsWork);
+  const draftIds = shuffle(workPool).slice(0, 3).map(item => item.id);
+
+  state = {
+    name,
+    startTime: Date.now(),
+    plan: shuffledPlan,
+    draftIds,
+    currentIdx: 0,
+    answers: [],
+    violations: 0
+  };
+  saveState();
+  enterExamUI();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_STATE, JSON.stringify(state));
+}
+
+function enterExamUI() {
+  document.getElementById('screenLogin').classList.add('hidden');
+  document.getElementById('screenExam').classList.remove('hidden');
+  document.getElementById('topStudentName').textContent = state.name;
+  buildWatermark(state.name);
+  attachAntiCheat();
+  startExamTimer();
+  renderCurrentQuestion();
+}
+
+// ================= ضد تقلب (Visibility + Blur) =================
+function registerViolation() {
+  if (!state) return;
+  const now = Date.now();
+  if (now - lastViolationTs < 1500) return; // جلوگیری از ثبت دوگانه هم‌زمان
+  lastViolationTs = now;
+  state.violations++;
+  saveState();
+  updateViolationBadge();
+}
+
+function attachAntiCheat() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) registerViolation();
+  });
+  window.addEventListener('blur', () => {
+    registerViolation();
+  });
+  document.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+function updateViolationBadge() {
+  const b = document.getElementById('violBadge');
+  b.textContent = state.violations > 0 ? `خروج ثبت‌شده: ${toFa(state.violations)}` : '';
+}
+
+// ================= تایمر ۴۰ دقیقه‌ای =================
+function startExamTimer() {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  const tick = () => {
+    const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+    const rem = Math.max(0, EXAM_DURATION_SEC - elapsed);
+    const m = Math.floor(rem / 60);
+    const s = rem % 60;
+    const el = document.getElementById('timerDisplay');
+    el.textContent = `${toFa(String(m).padStart(2,'0'))}:${toFa(String(s).padStart(2,'0'))}`;
+    el.classList.toggle('low', rem <= 300);
+    if (rem <= 0) {
+      clearInterval(examTimerInterval);
+      finishExam(true);
+    }
+  };
+  tick();
+  examTimerInterval = setInterval(tick, 1000);
+}
+
+// ================= نمایش سؤال جاری =================
+function renderCurrentQuestion() {
+  if (state.currentIdx >= state.plan.length) {
+    finishExam(false);
+    return;
+  }
+  const item = state.plan[state.currentIdx];
+  const q = ALL_Q_MAP[item.id];
+  selectedOpt = null;
+  qStartTime = Date.now();
+
+  const num = state.currentIdx + 1;
+  document.getElementById('topProgressText').textContent = `سؤال ${toFa(num)} از ۲۰`;
+  document.getElementById('progressFill').style.width = `${(num / 20) * 100}%`;
+  document.getElementById('qBadge').textContent = q.topic;
+  updateViolationBadge();
+
+  document.getElementById('qText').innerHTML = `${toFa(num)}. ${q.text}`;
+
+  const svgEl = document.getElementById('qSvg');
+  if (q.svg) {
+    svgEl.innerHTML = q.svg;
+    svgEl.classList.remove('hidden');
+  } else {
+    svgEl.innerHTML = '';
+    svgEl.classList.add('hidden');
+  }
+
+  const labels = ['الف', 'ب', 'ج', 'د'];
+  const listEl = document.getElementById('optionsList');
+  listEl.innerHTML = '';
+
+  item.optOrder.forEach((optKey, idx) => {
+    const optObj = q.opts.find(o => o.k === optKey);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-label">${labels[idx]}</span><span class="opt-content">${optObj.h}</span>`;
+    btn.onclick = () => {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedOpt = optKey;
+      document.getElementById('btnNext').disabled = false;
+    };
+    listEl.appendChild(btn);
+  });
+
+  const nextBtn = document.getElementById('btnNext');
+  nextBtn.disabled = true;
+  nextBtn.textContent = (num === 20) ? 'ثبت پاسخ و پایان آزمون' : 'ثبت پاسخ و سؤال بعدی';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleNext() {
+  if (!selectedOpt) return;
+  const item = state.plan[state.currentIdx];
+  const sec = Math.max(1, Math.round((Date.now() - qStartTime) / 1000));
+  state.answers.push({ i: item.id, o: selectedOpt, s: sec });
+  state.currentIdx++;
+  saveState();
+  renderCurrentQuestion();
+}
+
+// ================= پایان آزمون و تولید کد EX5 =================
+function encodeBackup(payload) {
+  const json = JSON.stringify(payload);
+  return 'EX5-' + btoa(unescape(encodeURIComponent(json)));
+}
+
+function finishExam(isTimeout) {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+
+  // اگر زمان تمام شد، سؤالات پاسخ‌داده‌نشده با مقدار خالی ثبت شوند
+  while (state.currentIdx < state.plan.length) {
+    const item = state.plan[state.currentIdx];
+    state.answers.push({ i: item.id, o: '', s: 0 });
+    state.currentIdx++;
+  }
+
+  const totalSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+  const payload = {
+    n: state.name,
+    t: totalSec,
+    v: state.violations,
+    d: state.draftIds,
+    a: state.answers
+  };
+
+  const doneData = {
+    payload,
+    backupCode: encodeBackup(payload),
+    draftDeadline: Date.now() + 5 * 60 * 1000,
+    submitted: false,
+    timeout: isTimeout
+  };
+
+  localStorage.removeItem(STORAGE_STATE);
+  localStorage.setItem(STORAGE_DONE, JSON.stringify(doneData));
+  state = null;
+
+  renderDoneScreen(doneData, true);
+}
+
+function renderDoneScreen(doneData, shouldAutoSend) {
+  document.getElementById('screenLogin').classList.add('hidden');
+  document.getElementById('screenExam').classList.add('hidden');
+  document.getElementById('screenDone').classList.remove('hidden');
+  buildWatermark(doneData.payload.n);
+
+  document.getElementById('doneTitle').textContent = doneData.timeout
+    ? `زمان آزمون به پایان رسید (${doneData.payload.n})`
+    : `خسته نباشی ${doneData.payload.n}؛ آزمون پایان یافت`;
+
+  document.getElementById('backupCodeBox').textContent = doneData.backupCode;
+
+  // نمایش متن کامل ۳ سؤال چرک‌نویس انتخاب‌شده
+  const container = document.getElementById('draftQuestionsContainer');
+  container.innerHTML = '';
+  doneData.payload.d.forEach((qid, idx) => {
+    const q = ALL_Q_MAP[qid];
+    if (!q) return;
+    const div = document.createElement('div');
+    div.className = 'draft-item';
+    div.innerHTML = `
+      <div class="draft-code-tag">چرک‌نویس شماره ${toFa(idx + 1)} • شناسه: ${qid}</div>
+      <div>${q.text}</div>
+      ${q.svg ? `<div class="svg-box" style="margin:8px 0 0;">${q.svg}</div>` : ''}
+    `;
+    container.appendChild(div);
+  });
+
+  startDraftCountdown(doneData.draftDeadline);
+
+  if (doneData.submitted) {
+    setSubmitStatus('پاسخ‌های شما قبلاً با موفقیت در سامانه معلم ثبت شده است.', 'status-ok');
+  } else if (shouldAutoSend) {
+    sendToServer();
+  } else {
+    setSubmitStatus('پاسخ‌ها هنوز به صورت آنلاین تأیید نشده است. دکمه تلاش مجدد را بزن یا کد پشتیبان را ارسال کن.', 'status-err');
+    document.getElementById('btnRetrySend').classList.remove('hidden');
+  }
+}
+
+function startDraftCountdown(deadline) {
+  if (draftTimerInterval) clearInterval(draftTimerInterval);
+  const tick = () => {
+    const rem = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+    const m = Math.floor(rem / 60);
+    const s = rem % 60;
+    document.getElementById('draftTimer').textContent =
+      rem > 0 ? `${toFa(String(m).padStart(2,'0'))}:${toFa(String(s).padStart(2,'0'))}` : 'پایان مهلت ۵ دقیقه';
+  };
+  tick();
+  draftTimerInterval = setInterval(tick, 1000);
+}
+
+function setSubmitStatus(msg, cls) {
+  const el = document.getElementById('submitStatus');
+  el.textContent = msg;
+  el.className = 'status-msg ' + cls;
+}
+
+async function sendToServer() {
+  const raw = localStorage.getItem(STORAGE_DONE);
+  if (!raw) return;
+  const doneData = JSON.parse(raw);
+
+  setSubmitStatus('در حال ارسال پاسخ‌ها به سرور...', 'status-info');
+  document.getElementById('btnRetrySend').classList.add('hidden');
+
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(doneData.payload)
+    });
+    const data = await res.json();
+    if (data.ok) {
+      doneData.submitted = true;
+      localStorage.setItem(STORAGE_DONE, JSON.stringify(doneData));
+      setSubmitStatus('پاسخ‌های شما با موفقیت در سامانه معلم ثبت شد. اکنون عکس ۳ سؤال زیر را ارسال کن.', 'status-ok');
+    } else if (data.duplicate) {
+      doneData.submitted = true;
+      localStorage.setItem(STORAGE_DONE, JSON.stringify(doneData));
+      setSubmitStatus('پاسخ این نام قبلاً ثبت شده است.', 'status-ok');
+    } else {
+      throw new Error(data.error || 'خطای سرور');
+    }
+  } catch (err) {
+    setSubmitStatus('ارسال آنلاین ناموفق بود. دکمه تلاش مجدد را بزن یا «کد پشتیبان» پایین صفحه را برای معلم بفرست.', 'status-err');
+    document.getElementById('btnRetrySend').classList.remove('hidden');
+  }
+}
+
+function copyBackupCode() {
+  const code = document.getElementById('backupCodeBox').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    alert('کد پشتیبان کپی شد. آن را در پی‌وی معلم ارسال کنید.');
+  }).catch(() => {
+    alert('کد را به صورت دستی انتخاب و کپی کنید.');
+  });
+}
+</script>
+</body>
+</html>
