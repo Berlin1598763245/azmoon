@@ -96,22 +96,10 @@
       border: 2px solid var(--border);
       border-radius: 12px;
       outline: none;
+      margin-bottom: 14px;
       transition: border-color .2s;
     }
     input[type="text"]:focus { border-color: var(--primary); }
-    .pledge-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 14px 0;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .pledge-row input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
     .btn {
       width: 100%;
       padding: 14px 18px;
@@ -376,7 +364,7 @@
       <div class="rules-box">
         <strong>قوانین الزامی پیش از شروع:</strong>
         <ul>
-          <li>تعداد سؤالات: <strong>۲۰ سؤال چهارگزینه‌ای</strong> • زمان کل: <strong>۴۰ دقیقه</strong>.</li>
+          <li>تعداد سؤالات: <strong>۲۰ سؤال چهارگزینه‌ای</strong> • زمان کل: <strong id="rulesDuration">۴۰ دقیقه</strong>.</li>
           <li>بدون <strong>کاغذ چرک‌نویس و مداد</strong> آزمون را شروع نکن؛ تمام محاسبات را تمیز روی یک برگه بنویس.</li>
           <li>امکان بازگشت به سؤال قبلی وجود ندارد؛ خروج از صفحه یا باز کردن ماشین‌حساب به‌طور خودکار ثبت می‌شود.</li>
           <li>در پایان آزمون، سیستم <strong>۳ سؤال تصادفی</strong> از همین آزمون را نمایش می‌دهد و باید تا ۵ دقیقه عکس راه‌حل نوشته‌شده با دست‌خط خودت را در پی‌وی معلم ارسال کنی.</li>
@@ -386,11 +374,6 @@
       <label class="input-label" for="studentName">نام و نام خانوادگی دانش‌آموز:</label>
       <input type="text" id="studentName" placeholder="مثلاً: علی محمدی" autocomplete="off" />
 
-      <label class="pledge-row">
-        <input type="checkbox" id="pledgeCheck" />
-        <span>تأیید می‌کنم بدون کمک دیگران آزمون می‌دهم، کاغذ چرک‌نویس کنار دستم است و می‌دانم نمره نهایی پس از دفاعیه ۲ دقیقه‌ای پای تخته در کلاس قطعی می‌شود.</span>
-      </label>
-
       <button id="btnStart" class="btn btn-primary" onclick="handleStart()">بررسی و شروع آزمون</button>
       <div id="loginStatus" class="status-msg hidden"></div>
 
@@ -398,7 +381,7 @@
         <div style="font-size:13.5px; font-weight:700; color:#991b1b; margin-bottom:8px;">
           خطا در ارتباط با سرور. اگر معلم رمز اضطراری داده است وارد کنید:
         </div>
-        <input type="password" id="emergencyPass" placeholder="رمز اضطراری" />
+        <input type="password" id="emergencyPass" placeholder="رمز اضطراری" style="margin-bottom:0;" />
         <button class="btn btn-danger" onclick="handleEmergencyStart()">ورود با رمز اضطراری</button>
       </div>
     </div>
@@ -457,7 +440,7 @@
 // ================= تنظیمات اصلی =================
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfvAVHqTGL8ZZEvNYyPYq4-8Z9Zf2rSbgv35Y3xa7fB4C4SK5jTrhcg37YbdYSKYTdpg/exec";
 const EMERGENCY_CODE = "5820";
-const EXAM_DURATION_SEC = 40 * 60; // ۴۰ دقیقه
+const DEFAULT_EXAM_MIN = 40; // پیش‌فرض در صورت قطعی سرور؛ در حالت عادی از سلول B2 خوانده می‌شود
 const STORAGE_STATE = "math_ch2_v1_state";
 const STORAGE_DONE = "math_ch2_v1_done";
 
@@ -578,13 +561,11 @@ function svgAreaModel(wDen, hDen) {
     <line x1="145" y1="46" x2="145" y2="158" stroke="#0f172a" stroke-width="1.5" />
     <line x1="235" y1="46" x2="235" y2="158" stroke="#0f172a" stroke-width="2.2" />
     <line x1="55" y1="122" x2="287" y2="122" stroke="#0f172a" stroke-width="2.2" />
-    <!-- برچسب‌های بالا -->
     <text x="100" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
     <text x="190" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
     <text x="261" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">۱</text>
     <line x1="252" y1="22" x2="270" y2="22" stroke="#0f172a" stroke-width="1.6" />
     <text x="261" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${toFa(wDen)}</text>
-    <!-- برچسب‌های چپ -->
     <text x="32" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">۱</text>
     <text x="32" y="135" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">۱</text>
     <line x1="23" y1="139" x2="41" y2="139" stroke="#0f172a" stroke-width="1.6" />
@@ -594,7 +575,6 @@ function svgAreaModel(wDen, hDen) {
 
 // ================= مخزن ۴۰ سؤال (۲۰ جایگاه × ۲ نسخه هم‌تراز) =================
 const QUESTION_SLOTS = [
-  // جایگاه ۱
   [
     {
       id: 'q01a', topic: 'درس ۱: محور اعداد', needsWork: false,
@@ -619,7 +599,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۲
   [
     {
       id: 'q02a', topic: 'درس ۱: مقایسه کسرها', needsWork: false,
@@ -642,7 +621,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۳
   [
     {
       id: 'q03a', topic: 'درس ۱: کسر معیار', needsWork: false,
@@ -665,7 +643,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۴
   [
     {
       id: 'q04a', topic: 'درس ۲: مدل هندسی جمع', needsWork: false,
@@ -690,7 +667,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۵
   [
     {
       id: 'q05a', topic: 'درس ۲: جمع و تفریق مخلوط', needsWork: true,
@@ -713,7 +689,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۶
   [
     {
       id: 'q06a', topic: 'درس ۲: مسئله دومرحله‌ای', needsWork: true,
@@ -736,7 +711,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۷
   [
     {
       id: 'q07a', topic: 'درس ۲: استدلال واحد کل', needsWork: true,
@@ -759,7 +733,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۸
   [
     {
       id: 'q08a', topic: 'درس ۳: شکل ضرب کسرها', needsWork: false,
@@ -784,7 +757,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۹
   [
     {
       id: 'q09a', topic: 'درس ۳: کسری از یک کسر', needsWork: true,
@@ -807,7 +779,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۰
   [
     {
       id: 'q10a', topic: 'درس ۳: مقایسه خرج و باقی‌مانده', needsWork: true,
@@ -830,7 +801,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۱
   [
     {
       id: 'q11a', topic: 'درس ۴: مقایسه سهم‌های کسری', needsWork: true,
@@ -853,7 +823,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۲
   [
     {
       id: 'q12a', topic: 'درس ۴: محاسبه تقسیم کسرها', needsWork: true,
@@ -876,7 +845,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۳
   [
     {
       id: 'q13a', topic: 'درس ۴: مسئله بسته‌بندی', needsWork: true,
@@ -899,7 +867,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۴
   [
     {
       id: 'q14a', topic: 'درس ۵: مدل مساحتی ضرب', needsWork: true,
@@ -924,7 +891,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۵
   [
     {
       id: 'q15a', topic: 'درس ۵: ضرب عددهای مخلوط', needsWork: true,
@@ -947,7 +913,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۶
   [
     {
       id: 'q16a', topic: 'درس ۵: ساده‌سازی پیش از ضرب', needsWork: true,
@@ -970,7 +935,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۷
   [
     {
       id: 'q17a', topic: 'درس ۵: مساحت تقریبی و دقیق', needsWork: true,
@@ -993,7 +957,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۸
   [
     {
       id: 'q18a', topic: 'مرور فصل: خطایابی', needsWork: false,
@@ -1016,7 +979,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۱۹
   [
     {
       id: 'q19a', topic: 'مرور فصل: نامساوی کسرها', needsWork: false,
@@ -1039,7 +1001,6 @@ const QUESTION_SLOTS = [
       ]
     }
   ],
-  // جایگاه ۲۰
   [
     {
       id: 'q20a', topic: 'مرور فصل: مجهول‌یابی', needsWork: true,
@@ -1069,6 +1030,7 @@ QUESTION_SLOTS.forEach(pair => pair.forEach(q => { ALL_Q_MAP[q.id] = q; }));
 
 // ================= متغیرهای وضعیت =================
 let state = null;
+let loadedDurationMin = DEFAULT_EXAM_MIN;
 let selectedOpt = null;
 let qStartTime = Date.now();
 let examTimerInterval = null;
@@ -1103,7 +1065,7 @@ function buildWatermark(name) {
   layer.style.display = 'flex';
 }
 
-// ================= بررسی بازیابی نشست قبلی هنگام باز شدن صفحه =================
+// ================= بررسی بازیابی نشست قبلی و خواندن زمان از شیت =================
 window.addEventListener('DOMContentLoaded', () => {
   const doneRaw = localStorage.getItem(STORAGE_DONE);
   if (doneRaw) {
@@ -1117,24 +1079,30 @@ window.addEventListener('DOMContentLoaded', () => {
   if (activeRaw) {
     try {
       state = JSON.parse(activeRaw);
-      state.violations = (state.violations || 0) + 1; // رفرش صفحه به‌عنوان تخلف ثبت می‌شود
+      state.violations = (state.violations || 0) + 1;
       saveState();
       enterExamUI();
       return;
     } catch (e) {}
   }
+
+  // دریافت بی‌صدای زمان تنظیم‌شده از سلول B2 برای نمایش در صفحه ورود
+  fetch(`${SCRIPT_URL}?action=status`)
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.duration > 0) {
+        loadedDurationMin = Number(data.duration);
+        document.getElementById('rulesDuration').textContent = `${toFa(loadedDurationMin)} دقیقه`;
+      }
+    })
+    .catch(() => {});
 });
 
 // ================= ورود و شروع آزمون =================
 async function handleStart() {
   const name = document.getElementById('studentName').value.trim();
-  const pledged = document.getElementById('pledgeCheck').checked;
   if (name.length < 4) {
     showLoginStatus('لطفاً نام و نام خانوادگی کامل خود را وارد کنید.', 'status-err');
-    return;
-  }
-  if (!pledged) {
-    showLoginStatus('ابتدا تیک تعهدنامه و آماده بودن کاغذ چرک‌نویس را بزنید.', 'status-err');
     return;
   }
 
@@ -1145,6 +1113,10 @@ async function handleStart() {
   try {
     const res = await fetch(`${SCRIPT_URL}?action=check&name=${encodeURIComponent(name)}`);
     const data = await res.json();
+    if (data.duration > 0) {
+      loadedDurationMin = Number(data.duration);
+      document.getElementById('rulesDuration').textContent = `${toFa(loadedDurationMin)} دقیقه`;
+    }
     if (!data.open) {
       showLoginStatus('آزمون در حال حاضر «بسته» است. منتظر اعلام معلم بمانید.', 'status-err');
       btn.disabled = false;
@@ -1155,7 +1127,7 @@ async function handleStart() {
       btn.disabled = false;
       return;
     }
-    startNewExam(name);
+    startNewExam(name, loadedDurationMin);
   } catch (err) {
     showLoginStatus('ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید یا از رمز اضطراری استفاده نمایید.', 'status-err');
     document.getElementById('emergencyPanel').classList.remove('hidden');
@@ -1166,20 +1138,18 @@ async function handleStart() {
 function handleEmergencyStart() {
   const pass = document.getElementById('emergencyPass').value.trim();
   const name = document.getElementById('studentName').value.trim();
-  const pledged = document.getElementById('pledgeCheck').checked;
-  if (name.length < 4 || !pledged) {
-    showLoginStatus('نام کامل و تیک تعهدنامه الزامی است.', 'status-err');
+  if (name.length < 4) {
+    showLoginStatus('لطفاً نام و نام خانوادگی کامل خود را وارد کنید.', 'status-err');
     return;
   }
   if (pass !== EMERGENCY_CODE) {
     showLoginStatus('رمز اضطراری اشتباه است.', 'status-err');
     return;
   }
-  startNewExam(name);
+  startNewExam(name, loadedDurationMin);
 }
 
-function startNewExam(name) {
-  // انتخاب ۱ نسخه هم‌تراز از هر ۲۰ جایگاه + تصادفی‌سازی ترتیب سؤالات و گزینه‌ها
+function startNewExam(name, durationMin) {
   const drawn = QUESTION_SLOTS.map(pair => {
     const pick = pair[Math.random() < 0.5 ? 0 : 1];
     return {
@@ -1189,13 +1159,13 @@ function startNewExam(name) {
   });
   const shuffledPlan = shuffle(drawn);
 
-  // انتخاب ۳ سؤال محاسباتی تصادفی برای ارسال عکس چرک‌نویس
   const workPool = shuffledPlan.filter(item => ALL_Q_MAP[item.id].needsWork);
   const draftIds = shuffle(workPool).slice(0, 3).map(item => item.id);
 
   state = {
     name,
     startTime: Date.now(),
+    durationSec: (durationMin || DEFAULT_EXAM_MIN) * 60,
     plan: shuffledPlan,
     draftIds,
     currentIdx: 0,
@@ -1224,7 +1194,7 @@ function enterExamUI() {
 function registerViolation() {
   if (!state) return;
   const now = Date.now();
-  if (now - lastViolationTs < 1500) return; // جلوگیری از ثبت دوگانه هم‌زمان
+  if (now - lastViolationTs < 1500) return;
   lastViolationTs = now;
   state.violations++;
   saveState();
@@ -1246,12 +1216,13 @@ function updateViolationBadge() {
   b.textContent = state.violations > 0 ? `خروج ثبت‌شده: ${toFa(state.violations)}` : '';
 }
 
-// ================= تایمر ۴۰ دقیقه‌ای =================
+// ================= تایمر پویا (از سلول B2 شیت) =================
 function startExamTimer() {
   if (examTimerInterval) clearInterval(examTimerInterval);
+  const totalDurationSec = state.durationSec || (DEFAULT_EXAM_MIN * 60);
   const tick = () => {
     const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
-    const rem = Math.max(0, EXAM_DURATION_SEC - elapsed);
+    const rem = Math.max(0, totalDurationSec - elapsed);
     const m = Math.floor(rem / 60);
     const s = rem % 60;
     const el = document.getElementById('timerDisplay');
@@ -1337,7 +1308,6 @@ function encodeBackup(payload) {
 function finishExam(isTimeout) {
   if (examTimerInterval) clearInterval(examTimerInterval);
 
-  // اگر زمان تمام شد، سؤالات پاسخ‌داده‌نشده با مقدار خالی ثبت شوند
   while (state.currentIdx < state.plan.length) {
     const item = state.plan[state.currentIdx];
     state.answers.push({ i: item.id, o: '', s: 0 });
@@ -1380,7 +1350,6 @@ function renderDoneScreen(doneData, shouldAutoSend) {
 
   document.getElementById('backupCodeBox').textContent = doneData.backupCode;
 
-  // نمایش متن کامل ۳ سؤال چرک‌نویس انتخاب‌شده
   const container = document.getElementById('draftQuestionsContainer');
   container.innerHTML = '';
   doneData.payload.d.forEach((qid, idx) => {
